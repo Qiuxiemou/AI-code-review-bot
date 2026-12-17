@@ -1,0 +1,141 @@
+{
+  "v9_primary": {
+    "comments": 423,
+    "hits": 308,
+    "reference": 580,
+    "matched_pct": 72.81,
+    "recall_pct": 53.1,
+    "f1_pct": 61.42
+  },
+  "v10_primary_both": {
+    "comments": 423,
+    "hits": 308,
+    "reference": 580,
+    "matched_pct": 72.81,
+    "recall_pct": 53.1,
+    "f1_pct": 61.42
+  },
+  "v9_original": {
+    "comments": 468,
+    "hits": 350,
+    "reference": 580,
+    "matched_pct": 74.79,
+    "recall_pct": 60.34,
+    "f1_pct": 66.79
+  },
+  "v10_legacy": {
+    "comments": 651,
+    "hits": 469,
+    "reference": 580,
+    "matched_pct": 72.04,
+    "recall_pct": 80.86,
+    "f1_pct": 76.2
+  },
+  "inherited_pathless": 4,
+  "v9": {
+    "comments": 468,
+    "hits": 346,
+    "reference": 580,
+    "matched_pct": 73.93,
+    "recall_pct": 59.66,
+    "f1_pct": 66.03
+  },
+  "v10_compact": {
+    "comments": 563,
+    "hits": 424,
+    "reference": 580,
+    "matched_pct": 75.31,
+    "recall_pct": 73.1,
+    "f1_pct": 74.19
+  },
+  "site": {
+    "comments": 88,
+    "hits": 41
+  },
+  "target": {
+    "hits": 464,
+    "difference": 1
+  },
+  "v10": {
+    "comments": 651,
+    "hits": 465,
+    "reference": 580,
+    "matched_pct": 71.43,
+    "recall_pct": 80.17,
+    "f1_pct": 75.55
+  },
+  "new_or_rewritten": {
+    "功能": 48,
+    "格式": 131,
+    "注释": 4
+  },
+  "replaced": 0,
+  "new_matches": 119,
+  "retired_matches": 0,
+  "net_matches": 119,
+  "hits_by_category": {
+    "功能": 39,
+    "格式": 77,
+    "注释": 3
+  },
+  "advisory": {
+    "comments": 183,
+    "hits": 119
+  },
+  "v9_plus_primary": {
+    "comments": 468,
+    "hits": 346,
+    "reference": 580,
+    "matched_pct": 73.93,
+    "recall_pct": 59.66,
+    "f1_pct": 66.03
+  },
+  "prs_improved": 62,
+  "prs_hit_before_after": [
+    100,
+    100
+  ],
+  "prs_declined": 0,
+  "gains_by_repo": {
+    "Ghost": 14,
+    "aspnetcore": 20,
+    "cal.com": 23,
+    "dify": 18,
+    "firefox-ios": 18,
+    "prefect": 7,
+    "redis": 8,
+    "tauri": 11
+  },
+  "paired_pr_delta_pp_95": {
+    "recall": [
+      16.58,
+      24.4
+    ],
+    "matched": [
+      -7.94,
+      2.05
+    ],
+    "f1": [
+      5.67,
+      13.11
+    ]
+  },
+  "coverage": {
+    "Q": {
+      "total": 100,
+      "eligible": 100,
+      "added": 21737,
+      "full_files": 926,
+      "covered_lines": 20543,
+      "changes": 183
+    },
+    "S": {
+      "total": 350,
+      "eligible": 346,
+      "added": 72839,
+      "full_files": 347,
+      "covered_lines": 25137,
+      "changes": 0
+    }
+  }
+}

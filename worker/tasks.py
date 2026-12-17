@@ -141,6 +141,7 @@ def process_ci_completed(
     )
 
     run_ai_review(
-    pr_number=pr_number,
-    publish=True,
+        pr_number=pr_number,
+        publish=True,
+        expected_sha=expected_sha,
     )

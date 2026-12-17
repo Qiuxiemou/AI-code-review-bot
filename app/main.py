@@ -204,7 +204,7 @@ async def github_webhook(request: Request):
                     pr_number,
                     expected_sha,
                     workflow_run_id,
-                    job_timeout=120,
+                    job_timeout=int(os.getenv("REVIEW_JOB_TIMEOUT", "900")),
                 )
             except Exception:
                 logging.exception(

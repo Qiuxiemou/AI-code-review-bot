@@ -224,3 +224,5 @@ __marimo__/
 __pycache__/
 .pytest_cache/
 .ruff_cache/
+# Local, disposable benchmark outputs
+/.review-replay.*/

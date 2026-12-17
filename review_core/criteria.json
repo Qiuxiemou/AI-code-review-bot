@@ -1,0 +1,538 @@
+{
+  "js1": [
+    "Migration Files Must Follow Strict Naming Convention",
+    "Migration files in core/server/data/migrations/versions/ (excluding versions 1.x, 2.x, 3.x) match the pattern: YYYY-MM-DD-HH-MM-descriptive-name-with-hyphens (e.g., 2022-04-05-12-00-add-member-alert-setting.js)"
+  ],
+  "js2": [
+    "Enforce Module Boundary Between core/shared and core/server",
+    "Files in core/shared/ do not contain require() or import statements that reference core/server/ paths"
+  ],
+  "js3": [
+    "Enforce Module Boundary Between core/shared and core/frontend",
+    "Files in core/shared/ do not contain require() or import statements that reference core/frontend/ paths"
+  ],
+  "js4": [
+    "Database Schema Must Not Include User Audit Fields",
+    "The schema definition in core/server/data/schema/schema.js does not contain properties named 'created_by' or 'updated_by'"
+  ],
+  "js5": [
+    "Database Migrations Must Not Use Loop Constructs",
+    "Migration files in core/server/data/migrations/versions/ do not contain for statements, for-of statements, for-in statements, while statements, forEach calls, or _.each calls"
+  ],
+  "js6": [
+    "Database Migrations Must Not Use Multiple JOIN Statements",
+    "Migration files do not chain multiple join/innerJoin/leftJoin calls on a single Knex query object"
+  ],
+  "js7": [
+    "Database Migrations Must Not Return Early from Loops",
+    "Migration files do not contain return statements inside loop bodies"
+  ],
+  "js8": [
+    "API Endpoint Controllers Must Have Type Annotations",
+    "API endpoint controller objects in core/server/api/endpoints/ include JSDoc type comment '@type {import('@tryghost/api-framework').Controller}'"
+  ],
+  "js9": [
+    "API Endpoints Must Enforce Complexity Limits",
+    "API endpoint files in core/server/api/endpoints/ pass the 'ghost/ghost-custom/max-api-complexity' ESLint rule"
+  ],
+  "js10": [
+    "Internationalization Files Must Use Kebab-Case Naming",
+    "All files in ghost/i18n/ use kebab-case naming (lowercase letters, numbers, hyphens, and dots only): matching pattern ^[a-z0-9.-]+$"
+  ],
+  "js11": [
+    "Admin React Apps Must Use Kebab-Case File Naming",
+    "All files in apps/admin-x-* directories use kebab-case naming (lowercase letters, numbers, hyphens, and dots only): matching pattern ^[a-z0-9.-]+$"
+  ],
+  "js12": [
+    "React Components Must Sort JSX Props in Standard Order",
+    "JSX elements in React files have props ordered according to: reserved props (key, ref) first, then regular props alphabetically, then callbacks, then shorthand props last"
+  ],
+  "js13": [
+    "React Button Elements Must Have Explicit Type Attribute",
+    "All <button> elements in React files include an explicit type attribute"
+  ],
+  "js14": [
+    "React List Rendering Must Not Use Array Index as Key",
+    "React components rendering lists use stable, unique identifiers (e.g., item.id) as key props, not array indices"
+  ],
+  "js15": [
+    "Tailwind CSS Classes Must Follow Standard Ordering",
+    "Tailwind utility classes in className attributes follow the ordering specified in tailwind.config.cjs (layout, positioning, sizing, spacing, typography, visual, etc.)"
+  ],
+  "js16": [
+    "TypeScript Files Must Enable Strict Type Checking",
+    "tsconfig.json files include 'strict': true and 'noImplicitAny': true in compilerOptions"
+  ],
+  "js17": [
+    "Code Must Use 4-Space Indentation",
+    "All JavaScript, TypeScript, and other source files use 4 spaces for indentation levels"
+  ],
+  "js18": [
+    "Code Must Use Single Quotes for Strings",
+    "String literals in JavaScript and TypeScript files use single quotes, except when using template literals for interpolation"
+  ],
+  "js19": [
+    "Code Must Always Use Semicolons",
+    "All JavaScript and TypeScript statements end with explicit semicolons"
+  ],
+  "js20": [
+    "Code Must Use let or const Instead of var",
+    "All variable declarations use let (for reassignable variables) or const (for constants), never var"
+  ],
+  "js21": [
+    "Code Must Use Strict Equality Operators",
+    "All equality comparisons use === or !== operators"
+  ],
+  "js22": [
+    "Code Must Not Use console.* Calls",
+    "Source files do not contain console.log, console.warn, console.error, or other console method calls"
+  ],
+  "js23": [
+    "Package Manager Must Be Yarn v1",
+    "All package management commands (install, add, remove, run) use yarn, not npm or other package managers"
+  ],
+  "js24": [
+    "Node.js Version Must Match Engine Requirement",
+    "Development and production environments use Node.js version matching the engines.node specification in ghost/core/package.json (^22.13.1)"
+  ],
+  "cs1": [
+    "All C# Source Files Must Include MIT License Header",
+    "Every .cs file starts with the exact two-line comment header: '// Licensed to the .NET Foundation under one or more agreements.' followed by '// The .NET Foundation licenses this file to you under the MIT license.'"
+  ],
+  "cs2": [
+    "Use File-Scoped Namespace Declarations",
+    "All C# files use file-scoped namespace syntax (namespace declaration ending with semicolon without braces) as in 'namespace Microsoft.AspNetCore.Feature;'"
+  ],
+  "cs3": [
+    "Private and Internal Fields Must Use Underscore Prefix with camelCase",
+    "All private and internal instance fields are named with an underscore prefix followed by camelCase (e.g., '_antiforgery', '_tokenStore', '_dbOperations')"
+  ],
+  "cs4": [
+    "Use ArgumentNullException Throw Helpers for Parameter Validation",
+    "Null parameter validation uses ArgumentNullException.ThrowIfNull(parameter) or similar throw helper methods (ThrowIfNullOrEmpty, ThrowIfNullOrWhiteSpace) at the beginning of public methods"
+  ],
+  "cs5": [
+    "Test Classes Must Follow Naming Convention",
+    "Test class names end with 'Test' or 'Tests' suffix (e.g., 'DefaultAntiforgeryTest', 'SqlServerCacheTests') and are located in directories named 'test'"
+  ],
+  "cs6": [
+    "Test Methods Must Use Arrange-Act-Assert Pattern with Comments",
+    "Test methods include explicit '// Arrange', '// Act', and '// Assert' comments (or combined '// Act & Assert' when appropriate) that clearly delineate the three phases of the test"
+  ],
+  "cs7": [
+    "Public APIs Must Have XML Documentation Comments",
+    "All public APIs include XML documentation comments with at minimum <summary> tags, and <param>, <returns>, <exception>, and <remarks> tags where applicable"
+  ],
+  "cs8": [
+    "Async Methods Must Be Named with Async Suffix",
+    "All methods returning Task or Task<T> are named with the 'Async' suffix (e.g., 'GetAsync', 'ValidateRequestAsync', 'SaveAsync')"
+  ],
+  "cs9": [
+    "Async Methods Must Use ConfigureAwait(false) in Library Code",
+    "All await expressions in library code (non-test, non-sample projects) use .ConfigureAwait(false) when awaiting tasks"
+  ],
+  "cs10": [
+    "Async Methods Must Accept CancellationToken Parameter",
+    "Public async methods include a CancellationToken parameter, typically with a default value of 'default(CancellationToken)' or 'default', positioned as the last parameter"
+  ],
+  "cs11": [
+    "Use Primary Constructor Syntax Where Appropriate",
+    "Classes with simple constructor-to-field assignment patterns use primary constructor syntax (parameters in parentheses after class name) instead of traditional constructor with field assignments"
+  ],
+  "cs12": [
+    "Service Registration Extension Methods Must Return IServiceCollection",
+    "Extension methods on IServiceCollection that register services return the IServiceCollection instance to enable fluent chaining"
+  ],
+  "cs13": [
+    "Use TryAdd Methods for Optional Service Registration",
+    "Service registration for overridable services uses TryAddSingleton, TryAddScoped, TryAddTransient, or TryAddEnumerable instead of direct Add methods"
+  ],
+  "cs14": [
+    "Sealed Keyword Required for Internal Implementation Classes",
+    "Internal classes that are not explicitly designed for inheritance are marked with the 'sealed' keyword (e.g., 'internal sealed class DefaultAntiforgery')"
+  ],
+  "cs15": [
+    "Use Source-Generated Logging with LoggerMessage Attribute",
+    "Logging code uses partial methods with [LoggerMessage] attribute that specify log level, event ID, and message template for compile-time generation"
+  ],
+  "cs16": [
+    "Middleware Must Implement Fast-Path Synchronous Invoke Method",
+    "Middleware classes implement a synchronous Invoke method that returns Task and only calls a separate async method (e.g., InvokeAwaited) when async operations are actually needed"
+  ],
+  "cs17": [
+    "Use Curly Braces for All Control Flow Statements",
+    "All if, else, for, foreach, while, and do-while statements use curly braces to enclose their bodies, even for single statements"
+  ],
+  "cs18": [
+    "Opening Braces Must Be on New Line (Allman Style)",
+    "All opening braces for methods, classes, namespaces, control flow statements, and other blocks appear on a new line after the declaration"
+  ],
+  "cs19": [
+    "Test Projects Must Use xUnit Framework",
+    "Test methods use xUnit attributes ([Fact], [Theory], [InlineData]) and assertions (Assert.Equal, Assert.Throws, etc.)"
+  ],
+  "cs20": [
+    "Unit Test Projects Must Follow Directory Structure Convention",
+    "Test projects are located in directories named 'test' that are siblings to 'src' directories containing the code under test"
+  ],
+  "web1": [
+    "Repository and Service Classes Must Follow Naming Conventions",
+    "Repository files are named 'Prisma<Entity>Repository.ts' with matching exported class names (e.g., PrismaAppRepository), and service files are named '<Entity>Service.ts' with matching class names (e.g., MembershipService)"
+  ],
+  "web2": [
+    "Prevent Circular Dependencies Between Core Packages",
+    "The lib package does not import from app-store, features, or trpc; app-store does not import from features or trpc; features does not import from trpc; and trpc does not import from apps/web"
+  ],
+  "web3": [
+    "Use Biome for Code Formatting with Standardized Configuration",
+    "All TypeScript/JavaScript files use 110 character line width, 2-space indentation, LF line endings, double quotes for JSX, always include semicolons, use ES5 trailing commas, and always use arrow function parentheses"
+  ],
+  "web4": [
+    "Default Exports Allowed Only in Next.js Page and Layout Files",
+    "Files use named exports (export const, export function, export class) except for files matching patterns 'apps/web/app/**/page.tsx', 'apps/web/app/**/layout.tsx', and 'apps/web/app/pages/**/*.tsx' which may use default exports"
+  ],
+  "web5": [
+    "Schema and Handler Files Must Be Separated with Type-Safe Patterns",
+    "Schema files export both a TypeScript type (T<Operation>InputSchema) and a corresponding Zod schema (Z<Operation>InputSchema: z.ZodType<T<Operation>InputSchema>), and handler files import and use these typed schemas for validation"
+  ],
+  "web6": [
+    "Lint Staged Files Before Commit with Error-on-Warnings Enforcement",
+    "Pre-commit hook runs 'biome lint --error-on-warnings' on staged TypeScript/JavaScript files, 'biome format' on JSON files, and 'prisma format' on schema.prisma, and all checks pass before commit is allowed"
+  ],
+  "web7": [
+    "Environment Variables Must Not Be Accessed Directly in Non-Configuration Code",
+    "Direct process.env access is limited to configuration files, environment detection utilities (isENVProd, isENVDev), and build-time configuration, while business logic receives environment values through dependency injection or configuration objects"
+  ],
+  "web8": [
+    "All Tests Must Use Vitest Framework and UTC Timezone",
+    "Test files use Vitest syntax (vi.mock, vi.fn, describe, it, expect), test commands set TZ=UTC environment variable, and tests do not depend on local timezone settings"
+  ],
+  "web9": [
+    "React Components Must Use react-hook-form with Zod Schema Validation",
+    "Form components use useForm hook with zodResolver, define Zod schemas for form validation, use Controller or register for form fields, and properly handle validation errors with error messages"
+  ],
+  "web10": [
+    "Custom Error Classes Must Use Hierarchical Structure with Typed Codes",
+    "Error classes extend from base error types (HttpError, CalendarAppError, ErrorWithCode), include typed error codes for categorization, provide statusCode for HTTP errors, and include relevant context (URL, method, cause)"
+  ],
+  "py1": [
+    "Python Functions Must Include Type Annotations",
+    "All Python function definitions include type hints for parameters and return types using Python 3.12+ syntax (e.g., list[str] instead of List[str], int | None instead of Optional[int])"
+  ],
+  "py2": [
+    "Python Code Must Follow Ruff Linting Rules",
+    "All Python code passes ruff format and ruff check --fix without errors, following the rules defined in .ruff.toml including line length of 120 characters, proper import sorting, and security rules (S102, S307, S301, S302, S311)"
+  ],
+  "py3": [
+    "Backend Code Must Use Logging Instead of Print Statements",
+    "All logging is performed using logger = logging.getLogger(__name__) declared at module top, with no print() statements in production code (tests are exempt)"
+  ],
+  "py4": [
+    "Python Code Must Use Modern Type Syntax for Python 3.12+",
+    "Type annotations use Python 3.12+ syntax: list[T] instead of List[T], dict[K,V] instead of Dict[K,V], int | None instead of Optional[int], and str | int instead of Union[str, int]"
+  ],
+  "py5": [
+    "Python Backend Files Must Not Exceed 800 Lines",
+    "All Python files in the backend (api/) contain fewer than 800 lines of code"
+  ],
+  "py6": [
+    "SQLAlchemy Sessions Must Use Context Managers",
+    "All database operations use 'with Session(db.engine, expire_on_commit=False) as session:' pattern for session management"
+  ],
+  "py7": [
+    "Database Queries Must Include tenant_id Scoping",
+    "All database queries that access tenant-scoped resources include WHERE clauses filtering by tenant_id"
+  ],
+  "py8": [
+    "Python Tests Must Follow pytest AAA Pattern",
+    "Test functions are structured with three distinct sections: Arrange (setup), Act (execution), Assert (verification), with clear separation between phases"
+  ],
+  "py9": [
+    "TypeScript Must Avoid any Type Annotations",
+    "TypeScript code uses specific types or unknown instead of any, with ts/no-explicit-any warnings addressed"
+  ],
+  "py10": [
+    "TypeScript Must Use Type Definitions Instead of Interfaces",
+    "All TypeScript type declarations use 'type' keyword instead of 'interface' keyword, following the pattern: type MyType = { ... }"
+  ],
+  "py11": [
+    "Frontend User-Facing Strings Must Use i18n Translations",
+    "All user-facing strings are defined in web/i18n/en-US/ translation files and accessed via useTranslation hook with proper namespace options, following dify-i18n/require-ns-option rule"
+  ],
+  "py12": [
+    "TypeScript Files Must Follow Strict TypeScript Configuration",
+    "All TypeScript code compiles successfully with strict mode enabled in tsconfig.json, including strict type checking and consistent casing enforcement"
+  ],
+  "py13": [
+    "Backend Configuration Must Be Accessed via configs Module",
+    "Configuration values are accessed through configs.dify_config or related config modules, not via direct os.environ or os.getenv calls"
+  ],
+  "py14": [
+    "Python Backend Must Use Pydantic v2 for Data Validation",
+    "All data transfer objects use Pydantic v2 BaseModel with ConfigDict(extra='forbid') by default, and use @field_validator/@model_validator for domain rules"
+  ],
+  "py15": [
+    "Backend Errors Must Use Domain-Specific Exceptions",
+    "Business logic raises exceptions from services/errors or core/errors modules, and controllers handle these exceptions to return appropriate HTTP responses"
+  ],
+  "py16": [
+    "Python Code Must Use Snake Case for Variables and Functions",
+    "All Python variables and functions use snake_case naming (e.g., user_name, get_user_data), classes use PascalCase (e.g., UserService), and constants use UPPER_CASE (e.g., MAX_RETRIES)"
+  ],
+  "py17": [
+    "Frontend ESLint Sonarjs Rules Must Be Followed",
+    "TypeScript code passes SonarJS linting rules including no-dead-store (error level), max-lines warnings (1000 line limit), and no-variable-usage-before-declaration (error level)"
+  ],
+  "py18": [
+    "Backend Architecture Must Follow Import Layer Constraints",
+    "Code adheres to import-linter contracts defined in .importlinter, including workflow layer separation (graph_engine → graph → nodes → entities) and domain isolation rules"
+  ],
+  "py19": [
+    "Backend Storage Access Must Use Abstraction Layer",
+    "All file storage operations use extensions.ext_storage.storage interface instead of direct filesystem or cloud storage APIs"
+  ],
+  "py20": [
+    "Backend HTTP Requests Must Use SSRF Proxy Helper",
+    "All outbound HTTP fetches use core.helper.ssrf_proxy instead of direct httpx, requests, or urllib calls"
+  ],
+  "py21": [
+    "Python Code Must Not Override Dunder Methods Unnecessarily",
+    "Special methods (__init__, __iadd__, __str__, __repr__) are only overridden when necessary with proper implementation of relevant special methods documented in coding_style.md"
+  ],
+  "py22": [
+    "Backend Must Avoid Security-Risky Functions",
+    "Python code does not use exec(), eval(), pickle, marshal, or ast.literal_eval() as enforced by ruff security rules S102, S307, S301, S302"
+  ],
+  "py23": [
+    "Python Backend Must Use Deterministic Control Flow",
+    "Code avoids clever hacks, maintains readable control flow, includes tenant/app/workflow identifiers in log context, and logs retryable events at warning level and terminal failures at error level"
+  ],
+  "py24": [
+    "Backend Async Tasks Must Be Idempotent",
+    "All background tasks in tasks/ are idempotent (can be safely retried), log the relevant object identifiers (tenant_id, app_id, etc.), and specify explicit queue selection"
+  ],
+  "py25": [
+    "Frontend Code Must Not Use console Statements",
+    "Production frontend code avoids console.log, console.warn, console.error statements as enforced by no-console warning rule"
+  ],
+  "ios1": [
+    "All Swift Files Must Include Mozilla Public License Header",
+    "Every .swift file begins with the exact Mozilla Public License header comment block: '// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain one at http://mozilla.org/MPL/2.0/'"
+  ],
+  "ios2": [
+    "Code Must Pass All Enabled SwiftLint Rules",
+    "Code passes all SwiftLint rules specified in .swiftlint.yml without warnings or errors, including line length limits (125 characters), closure body length (34 lines), function body length (122 lines), proper spacing, naming conventions, and syntax requirements"
+  ],
+  "ios3": [
+    "Code Sections Must Be Organized with MARK Comments",
+    "Swift files use '// MARK:' comments to separate distinct code sections such as UI Elements, Properties, Initializers, Public Methods, Private Methods, Protocol Conformance (e.g., '// MARK: - ThemeApplicable'), and other logical groupings"
+  ],
+  "ios4": [
+    "UI Elements Must Have Accessibility Identifiers",
+    "All UI elements (buttons, text fields, views, labels, etc.) that users can interact with or that are tested in UI tests have their accessibilityIdentifier property set, typically using values from ViewModels (e.g., 'viewModel.a11yIdentifier')"
+  ],
+  "ios5": [
+    "UI Components Must Implement ThemeApplicable Protocol",
+    "Custom UI view classes and components that display visual content conform to the ThemeApplicable protocol and implement the 'func applyTheme(theme: Theme)' method to update colors and visual properties based on the current theme"
+  ],
+  "ios6": [
+    "Test Classes Must Use XCTest Framework with Proper Structure",
+    "Test files import XCTest, test classes inherit from XCTestCase, use setUp() and tearDown() methods for test lifecycle management, test methods start with 'test' prefix, and use XCTAssert family of assertions"
+  ],
+  "ios7": [
+    "UI Components Must Use ViewModel Structs for Configuration",
+    "UI components (views, buttons, cells) have corresponding ViewModel structs (e.g., PrimaryRoundedButtonViewModel) that encapsulate all configuration data including titles, identifiers, and styling properties, and components provide a configure(viewModel:) method"
+  ],
+  "ios8": [
+    "System Dependencies Must Be Abstracted Behind Protocols",
+    "System dependencies are accessed through protocol abstractions (e.g., FileManagerProtocol, NotificationProtocol, Application protocol) rather than direct concrete type usage, enabling dependency injection and test mocking"
+  ],
+  "ios9": [
+    "UI-Related Code Must Be Annotated with @MainActor",
+    "Classes, structs, or methods that interact with UIKit or perform UI updates are marked with @MainActor annotation, ensuring all UI operations execute on the main thread"
+  ],
+  "ios10": [
+    "Test Files Must Follow Naming Convention",
+    "Test files are named with 'Tests.swift' or 'Test.swift' suffix (e.g., 'LoggerTests.swift', 'NavigationTest.swift'), clearly identifying them as test files and corresponding to the code they test"
+  ],
+  "ios11": [
+    "Properties and Methods Must Have Appropriate Access Control",
+    "All properties and methods have explicit access control modifiers: 'private' for implementation details, 'public' for external API surface, 'internal' for module-level access, ensuring minimal exposure of internal implementation"
+  ],
+  "ios12": [
+    "Classes That Should Not Be Subclassed Must Be Marked Final",
+    "Classes that are not intended for inheritance are marked with the 'final' keyword (e.g., 'final class MenuCell', 'public final class SecondaryRoundedButton'), enabling compiler optimizations and making design intent explicit"
+  ],
+  "ios13": [
+    "UI Constant Values Must Be Defined in Nested UX Structs",
+    "UI components define layout constants, spacing values, corner radii, insets, and other UI measurements within a private nested struct named 'UX', keeping magic numbers organized and easily modifiable (e.g., 'private struct UX { static let buttonCornerRadius: CGFloat = 12 }')"
+  ],
+  "ios14": [
+    "Public APIs Must Have Documentation Comments",
+    "Public functions, methods, properties, classes, structs, and protocols include triple-slash (///) documentation comments describing their purpose, behavior, parameters, and return values"
+  ],
+  "ios15": [
+    "UIView Subclasses Must Implement Required Init With FatalError",
+    "Custom UIView subclasses that are designed for programmatic initialization only implement 'required init?(coder: NSCoder) { fatalError(\"init(coder:) has not been implemented\") }', clearly indicating Interface Builder instantiation is not supported"
+  ],
+  "flow1": [
+    "All Python Source Files Must Import Future Annotations",
+    "Every Python file in src/ that contains type annotations includes `from __future__ import annotations` as the first import statement"
+  ],
+  "flow2": [
+    "Type-Only Imports Must Use TYPE_CHECKING Guards",
+    "All imports used exclusively for type hints are placed within `if TYPE_CHECKING:` blocks, and the imported types are quoted in annotations"
+  ],
+  "flow3": [
+    "Logger Instances Must Follow Standard Initialization Pattern",
+    "All logger instances are created using the pattern `logger: \"logging.Logger\" = get_logger(\"module_name\")` where module_name describes the logger's scope"
+  ],
+  "flow4": [
+    "Secret Values Must Use Pydantic Secret Types",
+    "All fields containing sensitive data (passwords, tokens, API keys, credentials) are typed as SecretStr, SecretBytes, or SecretDict from Pydantic"
+  ],
+  "flow5": [
+    "FastAPI Router Endpoints Must Include Docstrings",
+    "All functions decorated with @router.get, @router.post, @router.patch, @router.delete, etc. include docstrings describing the endpoint purpose and behavior"
+  ],
+  "flow6": [
+    "Test Files Must Mirror Source Directory Structure",
+    "For every source file at src/prefect/module/file.py, a corresponding test file exists at tests/module/test_file.py with the same relative path structure"
+  ],
+  "flow7": [
+    "Async Functions Must Have Sync Compatibility Wrappers Where Public",
+    "Public async functions that are part of the user-facing API have corresponding sync wrappers using @sync_compatible or explicit sync versions"
+  ],
+  "flow8": [
+    "Pydantic Models Must Use model_validator for Cross-Field Validation",
+    "Validation logic that depends on multiple fields uses @model_validator decorator instead of individual field validators"
+  ],
+  "flow9": [
+    "TypeScript Components Must Use Tab Indentation",
+    "All TypeScript and TSX files in ui-v2/ use tab characters for indentation as specified in biome.json"
+  ],
+  "flow10": [
+    "React Component Test Files Must Be Co-Located",
+    "For every React component file component.tsx, the test file component.test.tsx exists in the same directory"
+  ],
+  "flow11": [
+    "TypeScript Must Enable Strict Type Checking",
+    "TypeScript compiler is configured with strict mode enabled and no-emit flag for validation, as evidenced by validate:types script running tsc -b --noEmit"
+  ],
+  "flow12": [
+    "Unused Imports Must Be Automatically Removed",
+    "Biome and ESLint configurations enforce noUnusedImports as an error, and pre-commit hooks automatically remove unused imports"
+  ],
+  "flow13": [
+    "Pre-Commit Hooks Must Run Ruff for Python Code Quality",
+    "The .pre-commit-config.yaml includes ruff-check and ruff-format hooks that run automatically on Python files before commits"
+  ],
+  "flow14": [
+    "Database Session Management Must Use Context Managers",
+    "All database operations use `async with db.session_context(begin_transaction=True) as session:` pattern for session management"
+  ],
+  "flow15": [
+    "API Request Parameters Must Use Pydantic Schema Validation",
+    "FastAPI route handlers accept request bodies typed as Pydantic schema classes from prefect.server.schemas.actions or prefect.client.schemas"
+  ],
+  "c1": [
+    "All Source Files Must Include Tri-License Header",
+    "Every .c and .h file in the src/ directory contains a copyright header with the text 'Licensed under your choice of (a) the Redis Source Available License 2.0 (RSALv2); or (b) the Server Side Public License v1 (SSPLv1); or (c) the GNU Affero General Public License v3 (AGPLv3)'"
+  ],
+  "c2": [
+    "Use zmalloc/zfree Wrappers Instead of Direct malloc/free",
+    "All dynamic memory allocations in src/ use zmalloc, zcalloc, zrealloc, ztrycalloc, or ztrymalloc functions, and all deallocations use zfree"
+  ],
+  "c3": [
+    "Header Files Must Use Double-Underscore Include Guards",
+    "All .h files use include guards following the pattern #ifndef __FILENAME_H / #define __FILENAME_H / #endif, with double underscores at the start and end"
+  ],
+  "c4": [
+    "Build Must Compile Without Warnings When -Werror is Enabled",
+    "Running 'make REDIS_CFLAGS=\"-Werror\"' completes successfully with no compilation warnings or errors"
+  ],
+  "c5": [
+    "Test Functions Must Be Wrapped in REDIS_TEST Preprocessor Blocks",
+    "All test functions and test-specific code in source files are enclosed within #ifdef REDIS_TEST / #endif blocks"
+  ],
+  "c6": [
+    "Redis Commands Must Have Corresponding JSON Definition Files",
+    "For every command implemented in the codebase, there exists a corresponding .json file in src/commands/ directory with complete command definition including summary, complexity, group, arity, function name, and reply schema"
+  ],
+  "c7": [
+    "Internal Helper Functions Must Be Declared Static",
+    "Functions that are only used within a single source file are declared with the 'static' keyword"
+  ],
+  "c8": [
+    "Generated commands.def Must Be Kept in Sync with Command JSON Files",
+    "After modifying any .json file in src/commands/, running 'make commands.def' produces no git diff in the commands.def file"
+  ],
+  "rs1": [
+    "All New Source Files Must Include Copyright and SPDX License Headers",
+    "Every new Rust (.rs), TypeScript/JavaScript (.ts, .js), and workflow (.yml) file begins with a copyright header containing 'Copyright 2019-2024 Tauri Programme within The Commons Conservancy' followed by SPDX license identifiers 'SPDX-License-Identifier: Apache-2.0' and 'SPDX-License-Identifier: MIT'"
+  ],
+  "rs2": [
+    "Rust Code Must Pass Clippy Linting with Warnings Denied",
+    "All Rust code passes 'cargo clippy --all-targets --all-features -- -D warnings' without any warnings or errors"
+  ],
+  "rs3": [
+    "Rust Code Must Be Formatted According to Project rustfmt Configuration",
+    "All Rust code passes 'cargo fmt --all -- --check' without modifications, adhering to the project's rustfmt.toml configuration (max_width=100, tab_spaces=2, Unix newlines, etc.)"
+  ],
+  "rs4": [
+    "TypeScript and JavaScript Code Must Be Formatted with Prettier",
+    "All TypeScript and JavaScript files pass prettier format checks without requiring modifications"
+  ],
+  "rs5": [
+    "TOML Configuration Files Must Be Formatted with taplo",
+    "All TOML files pass 'taplo fmt --check --diff' without requiring changes"
+  ],
+  "rs6": [
+    "All Source Files Must Follow EditorConfig Standards",
+    "All files use UTF-8 encoding, 2-space indentation, LF line endings, include a final newline, and have trailing whitespace trimmed"
+  ],
+  "rs7": [
+    "Public APIs Must Include Documentation Comments",
+    "All public functions, types, modules, and methods include /// documentation comments explaining their purpose, parameters, return values, and usage examples where appropriate"
+  ],
+  "rs8": [
+    "Error Types Must Use thiserror for Structured Error Handling",
+    "All custom error enums use #[derive(thiserror::Error)] with appropriate #[error(...)] attributes providing descriptive error messages"
+  ],
+  "rs9": [
+    "Public Error Enums Must Be Marked as Non-Exhaustive",
+    "Public error enums that may need future variants include the #[non_exhaustive] attribute"
+  ],
+  "rs10": [
+    "Functions Returning Values Should Be Marked with must_use Where Appropriate",
+    "Functions returning builders, handles, or results that must be used for correctness include #[must_use] attribute with explanatory messages"
+  ],
+  "rs11": [
+    "Platform-Specific Code Must Use Appropriate Conditional Compilation",
+    "Platform-specific code uses #[cfg(target_os = \"...\")] or similar attributes to conditionally compile only on supported platforms, and includes appropriate #[cfg_attr(docsrs, doc(cfg(...)))] for documentation"
+  ],
+  "rs12": [
+    "Tests Must Be Organized in cfg(test) Modules Named 'tests'",
+    "Unit tests are placed in 'mod tests' blocks with #[cfg(test)] attribute at the module level"
+  ],
+  "rs13": [
+    "Changes Requiring a Version Bump Must Include a Change File",
+    "Pull requests that modify functionality include a markdown file in the .changes directory following the covector format, specifying the appropriate version bump (major/minor/patch) and change summary"
+  ],
+  "rs14": [
+    "Generated Files Must Be Kept in Sync with Source Code",
+    "When source files for generated artifacts change (packages/api/src/**, crates/tauri-utils/src/config.rs, schema files), the corresponding generated files are updated by running the appropriate build commands"
+  ],
+  "rs15": [
+    "Unsafe Code Must Include Safety Documentation",
+    "All unsafe blocks and functions include comments explaining why the code is safe, what invariants must be maintained, and under what conditions the code is valid"
+  ],
+  "rs16": [
+    "Functions Should Return Result Types for Fallible Operations",
+    "Operations that can fail (I/O, parsing, validation, etc.) return Result<T> with appropriate error types rather than panicking or returning Option"
+  ],
+  "rs17": [
+    "Workspace Members Must Use Consistent Metadata",
+    "Individual crate Cargo.toml files inherit workspace-level metadata (authors, license, repository, homepage, edition, rust-version) rather than duplicating them"
+  ]
+}

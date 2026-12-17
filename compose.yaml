@@ -5,6 +5,7 @@ services:
     ports:
       - "127.0.0.1:8000:8000"
     environment:
+      REVIEW_JOB_TIMEOUT: ${REVIEW_JOB_TIMEOUT:-900}
       WEBHOOK_SECRET: ${WEBHOOK_SECRET}
       DATABASE_URL: postgresql+psycopg://reviewbot:${POSTGRES_PASSWORD}@postgres:5432/reviewbot
     depends_on:
@@ -21,6 +22,11 @@ services:
       DATABASE_URL: postgresql+psycopg://reviewbot:${POSTGRES_PASSWORD}@postgres:5432/reviewbot
       GITHUB_APP_ID: ${GITHUB_APP_ID}
       GITHUB_PRIVATE_KEY_PATH: /run/secrets/github-app.pem
+      REVIEW_CONTRACTS: ${REVIEW_CONTRACTS:-1}
+      REVIEW_FOLLOWUP: ${REVIEW_FOLLOWUP:-0}
+      REVIEW_STANDARDS: ${REVIEW_STANDARDS:-0}
+      REVIEW_POLICY_JSON: ${REVIEW_POLICY_JSON:-}
+      REVIEW_CONTEXT_FILES: ${REVIEW_CONTEXT_FILES:-0}
       GEMINI_API_KEY: ${GEMINI_API_KEY}
       GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
     volumes:

@@ -1,11 +1,9 @@
-
 import os
 import time
 from pathlib import Path
 
 import httpx
 import jwt
-
 
 GITHUB_API = "https://api.github.com"
 
@@ -19,9 +17,7 @@ def create_app_jwt():
     app_id = os.environ["GITHUB_APP_ID"]
     key_path = os.environ["GITHUB_PRIVATE_KEY_PATH"]
 
-    private_key = Path(key_path).read_text(
-        encoding="utf-8"
-    )
+    private_key = Path(key_path).read_text(encoding="utf-8")
 
     now = int(time.time())
 
@@ -47,7 +43,6 @@ def get_installation_token(owner: str, repo: str):
     }
 
     with httpx.Client(timeout=20) as client:
-
         installation_response = client.get(
             f"{GITHUB_API}/repos/{owner}/{repo}/installation",
             headers=jwt_headers,
@@ -57,8 +52,7 @@ def get_installation_token(owner: str, repo: str):
         installation_id = installation_response.json()["id"]
 
         token_response = client.post(
-            f"{GITHUB_API}/app/installations/"
-            f"{installation_id}/access_tokens",
+            f"{GITHUB_API}/app/installations/{installation_id}/access_tokens",
             headers=jwt_headers,
         )
         token_response.raise_for_status()
@@ -81,8 +75,7 @@ def post_pr_comment(
 
     with httpx.Client(timeout=20) as client:
         response = client.post(
-            f"{GITHUB_API}/repos/{owner}/{repo}"
-            f"/issues/{pr_number}/comments",
+            f"{GITHUB_API}/repos/{owner}/{repo}/issues/{pr_number}/comments",
             headers=headers,
             json={"body": comment},
         )
@@ -105,10 +98,7 @@ def find_existing_comment(
         "Authorization": f"Bearer {token}",
     }
 
-    url = (
-        f"{GITHUB_API}/repos/{owner}/{repo}"
-        f"/issues/{pr_number}/comments"
-    )
+    url = f"{GITHUB_API}/repos/{owner}/{repo}/issues/{pr_number}/comments"
 
     with httpx.Client(timeout=20) as client:
         for page in range(1, 11):
@@ -128,9 +118,7 @@ def find_existing_comment(
             if len(comments) < 100:
                 return None
 
-    raise RuntimeError(
-        "Too many comments to verify safely"
-    )
+    raise RuntimeError("Too many comments to verify safely")
 
 
 def get_repository_id(owner: str, repo: str) -> int:
@@ -160,10 +148,7 @@ def get_pr_details(
         "Authorization": f"Bearer {token}",
     }
 
-    url = (
-        f"{GITHUB_API}/repos/{owner}/{repo}"
-        f"/pulls/{pr_number}"
-    )
+    url = f"{GITHUB_API}/repos/{owner}/{repo}/pulls/{pr_number}"
 
     with httpx.Client(timeout=30) as client:
         response = client.get(url, headers=headers)
@@ -184,10 +169,7 @@ def get_pr_files(
         "Authorization": f"Bearer {token}",
     }
 
-    url = (
-        f"{GITHUB_API}/repos/{owner}/{repo}"
-        f"/pulls/{pr_number}/files"
-    )
+    url = f"{GITHUB_API}/repos/{owner}/{repo}/pulls/{pr_number}/files"
 
     all_files = []
 
@@ -220,10 +202,7 @@ def find_existing_review(
 ):
     token = get_installation_token(owner, repo)
 
-    url = (
-        f"{GITHUB_API}/repos/{owner}/{repo}"
-        f"/pulls/{pr_number}/reviews"
-    )
+    url = f"{GITHUB_API}/repos/{owner}/{repo}/pulls/{pr_number}/reviews"
 
     headers = {
         **HEADERS,
@@ -251,9 +230,8 @@ def find_existing_review(
             if len(reviews) < 100:
                 return None
 
-    raise RuntimeError(
-        "Unable to check all existing reviews"
-    )
+    raise RuntimeError("Unable to check all existing reviews")
+
 
 def publish_pr_review(
     owner: str,
@@ -265,10 +243,7 @@ def publish_pr_review(
 ):
     token = get_installation_token(owner, repo)
 
-    url = (
-        f"{GITHUB_API}/repos/{owner}/{repo}"
-        f"/pulls/{pr_number}/reviews"
-    )
+    url = f"{GITHUB_API}/repos/{owner}/{repo}/pulls/{pr_number}/reviews"
 
     headers = {
         **HEADERS,
@@ -278,10 +253,7 @@ def publish_pr_review(
     data = {
         "commit_id": head_sha,
         "event": "COMMENT",
-        "body": (
-            "AI Code Review\n\n"
-            + marker
-        ),
+        "body": ("AI Code Review\n\n" + marker),
         "comments": comments,
     }
 
@@ -294,3 +266,90 @@ def publish_pr_review(
         response.raise_for_status()
 
         return response.json()
+
+
+def get_review_sources(owner, repo, head_sha, files):
+    """Optional same-commit context for supported, changed text files only."""
+    import re
+    from urllib.parse import quote
+
+    from review_core.diff_parser import added_lines, reviewable
+
+    limit = int(os.getenv("REVIEW_CONTEXT_FILES", "0"))
+    if limit <= 0:
+        return {}
+    if not re.fullmatch(r"[0-9a-fA-F]{40}", head_sha):
+        raise ValueError("Expected a full commit SHA")
+    targets = []
+    for f in files:
+        path = f["filename"]
+        if (
+            not reviewable(f)
+            or f.get("status") in ("added", "removed")
+            or f["patch"].startswith("@@ -0,0")
+            or any(part in {"", ".", ".."} for part in path.split("/"))
+        ):
+            continue
+        count = sum(1 for _ in added_lines([f]))
+        if not count:
+            continue
+        weight = 1 + 3 * bool(
+            re.search("test|spec|sample|example|mock|fixture", path, re.IGNORECASE)
+        )
+        weight += 6 * bool(re.search(r"\.(md|json|xml|toml|txt|yml|yaml)$", path))
+        targets.append(((min(count, 80) + 4) / weight, path))
+    if not targets:
+        return {}
+    token = get_installation_token(owner, repo)
+    headers = {
+        **HEADERS,
+        "Authorization": f"Bearer {token}",
+        "Accept": "application/vnd.github.raw+json",
+    }
+    result = {}
+    with httpx.Client(timeout=20) as client:
+        for _, path in sorted(targets, key=lambda pair: -pair[0])[:limit]:
+            url = f"{GITHUB_API}/repos/{owner}/{repo}/contents/{quote(path, safe='/')}"
+            try:
+                with client.stream(
+                    "GET", url, headers=headers, params={"ref": head_sha}
+                ) as response:
+                    response.raise_for_status()
+                    data = bytearray()
+                    for piece in response.iter_bytes():
+                        data.extend(piece)
+                        if len(data) > 1_000_000:
+                            break
+                    else:
+                        result[path] = data.decode("utf-8")
+            except (httpx.HTTPError, UnicodeDecodeError):
+                print(f"Full source unavailable for {path!r}. Using patch only.")
+    return result
+
+
+def base_standards(owner, repo, sha):
+    """Only the base revision can activate known criteria, never the proposed change."""
+    import re
+
+    if not re.fullmatch(r"[0-9a-fA-F]{40}", sha or ""):
+        raise ValueError("Expected a pinned base SHA")
+    token = get_installation_token(owner, repo)
+    headers = {
+        **HEADERS,
+        "Authorization": f"Bearer {token}",
+        "Accept": "application/vnd.github.raw+json",
+    }
+    url = f"{GITHUB_API}/repos/{owner}/{repo}/contents/AGENTS.md"
+    with (
+        httpx.Client(timeout=20) as client,
+        client.stream("GET", url, headers=headers, params={"ref": sha}) as response,
+    ):
+        if response.status_code == 404:
+            return None
+        response.raise_for_status()
+        raw = bytearray()
+        for chunk in response.iter_bytes():
+            raw.extend(chunk)
+            if len(raw) > 128000:
+                raise ValueError("Oversize AGENTS.md")
+        return raw.decode("utf8")

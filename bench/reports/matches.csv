@@ -1,0 +1,597 @@
+﻿意见ID,编号,标注序号,来源,文件,参考起行,参考末行,实际新行,新行在区间内,V9关联位置,规则码,参考标题,原标注片段,评测位置代码,中文意见,判定
+Q001-G001,Q001,2,新增检查,ghost/core/core/boot.js,351,377,368,1,0,js.listener_removed,Slack notifications not functioning - event listeners never registered,"    await Promise.all([
+        emailAddressService.init(),
+        identityTokens.init(),
+        memberAttribution.init(),
+        mentionsService.init(),
+        mentionsEmailReport.init(),
+        staffService.init(),
+        members.init(),
+        tiers.init(),
+        tagsPublic.init(),
+        postsPublic.init(),
+        membersEvents.init(),
+        permissions.init(),
+        audienceFeedback.init(),
+        emailService.init(),
+        emailAnalytics.init(),
+        webhooks.listen(),
+        scheduling.init(),
+        // slack.listen() is missing here - should be included
+        comments.init(),","        scheduling.init(),",【功能】这组初始化移除了 slack.listen()，但保留了模块导入且没有其他调用。请确认监听器移到了哪里，否则依赖它的事件会失去处理程序。,原初始化列表中的监听调用消失，只剩模块导入。
+Q002-G001,Q002,1,新增检查,apps/comments-ui/src/components/content/forms/reply-form.tsx,47,47,47,1,0,js.utilities,Tailwind classes in incorrect order,<div className='pr-2 mt-[-16px]'>,            <div className='pr-2 mt-[-16px]'>,【格式】这里把内边距工具类放在了外边距之前。请用仓库的 Tailwind 排序规则调整，使 margin 类排在 padding 类前。,同一标签内边距和外边距类的排序。
+Q004-G002,Q004,4,新增检查,apps/posts/src/views/comments/components/comments-list.tsx,350,358,351,1,0,js.conditional,Inconsistent conditional rendering pattern for feature image,"                                <TableCell className=""col-start-2 col-end-2 row-start-2 row-end-3 p-0 text-right align-top md:col-start-3 md:col-end-3 lg:table-cell lg:p-4"">
+                                    {item.post?.feature_image && (
+                                        <img
+                                            alt={item.post.title || 'Post feature image'}
+                                            className=""hidden aspect-video w-32 rounded object-cover lg:block""
+                                            src={item.post.feature_image}
+                                        />
+                                    )}
+                                </TableCell>",                                    {item.post?.feature_image && (,【格式】同一行数据里的 item.post 可选字段混用了三元表达式和 &&。如果 feature_image 类型允许数字零，&& 会渲染 0。请沿用相邻字段的显式空分支或先转为布尔值。,图片条件使用 &&，同一数据行其他字段使用三元分支。
+Q005-G002,Q005,3,新增检查,apps/signup-form/src/components/pages/form-page.tsx,27,30,2,0,0,js.stuck_state,Loading state not reset in minimal mode success case,"if (minimal) {
+    // Don't go to the success page, but show the success state in the form
+    setSuccess(true);
+} else {",import {FormView} from './form-view';,【功能】FormView 在 loading 为真时会隐藏成功提示，并禁用表单。minimal 分支删掉了 setLoading(false)，成功后仍向该视图传入 loading=true。请恢复重置，并测试无需跳转的成功路径。,新导入的视图明确在 loading 时隐藏成功提示，同一文件的 minimal 成功分支删除了重置。
+Q005-G001,Q005,5,新增检查,apps/signup-form/.storybook/preview.tsx,4,4,6,0,0,js.import_quotes,Double quotes used in import specifier,"import type {Preview} from ""@storybook/react"";","import {AppContextProvider, AppContextType} from '../src/app-context';",【格式】这组导入的引号不统一。新路径用了单引号，同组第 4 行的类型导入仍使用双引号。请按项目规范统一为单引号。,改动的导入组内，明确指出原第 4 行类型导入的双引号。
+Q007-G002,Q007,2,新增检查,ghost/core/core/server/services/members/members-api/members-api.js,18,19,19,1,0,js.rename_gap,Incorrect require path for MagicLink module after file rename,"const {EmailSuppressedEvent} = require('../../email-suppression-list/email-suppression-list');
+const MagicLink = require('../../lib/magic-link/magic-link');",const MagicLink = require('../../lib/magic-link/magic-link');,【功能】相对依赖改名为 MagicLink → magic-link，本次变更清单未见对应目标。请核对提交中的文件名和大小写，若目标仍用原名，加载模块时会失败。,同一批相对模块名切换，补丁缺少目标改名。需核对仓库实际路径。
+Q007-G001,Q007,4,新增检查,ghost/core/core/server/services/email-analytics/email-analytics-service-wrapper.js,11,13,12,1,0,js.rename_gap,Incorrect require paths for email service dependencies causing initialization failure,"const EmailAnalyticsService = require('./email-analytics-service');
+        const EmailEventStorage = require('../email-service/email-event-storage');
+        const EmailEventProcessor = require('../email-service/email-event-processor');",        const EmailEventStorage = require('../email-service/email-event-storage');,【功能】相对依赖改名为 EmailEventStorage → email-event-storage、EmailEventProcessor → email-event-processor，本次变更清单未见对应目标。请核对提交中的文件名和大小写，若目标仍用原名，加载模块时会失败。,同一批相对模块名切换，补丁缺少目标改名。需核对仓库实际路径。
+Q008-G002,Q008,4,新增检查,ghost/i18n/locales/zh/portal.json,68,72,117,0,0,json.term,Translation inconsistency for 'Enter your name' field across UI contexts,"    ""Ends {offerEndDate}"": ""于{offerEndDate}结束"",
+    ""Enter code above"": ""在上方输入验证码"",
+    ""Enter your email address"": ""输入您的电子邮箱地址"",
+    ""Enter your name"": ""输入您的名字"",
+    ""Error"": ""错误"",","    ""Name"": ""名称"",",【格式】修改了 Name 的译法，但同一语言包中 Enter your name 仍使用原词。若对应同一个字段，请统一标签和输入提示的用语。,修改的 Name 标签与 Enter your name 提示语仍采用不同译法。
+Q008-G001,Q008,6,新增检查,ghost/i18n/locales/zh/ghost.json,6,6,6,1,0,json.locale,JSON file uses 4-space indentation (should be 2 spaces),"    ""Comment"": ""评论"",","    ""Comment"": ""评论"",",【格式】语言包键值行使用四空格。项目对 JSON 和 YAML 有单独的两空格规则，请按实际嵌套层级格式化，保持翻译字符串不变。,语言包新增键值行使用四空格，规范对 JSON 要求两个。
+Q008-G003,Q008,7,新增检查,ghost/i18n/locales/zh/portal.json,9,9,9,1,0,json.locale,JSON file uses 4-space indentation (should be 2 spaces),"    ""{memberEmail} will no longer receive {newsletterName} newsletter."": ""{memberEmail}将不会再收到新闻信。"",","    ""{memberEmail} will no longer receive {newsletterName} newsletter."": ""{memberEmail}将不会再收到新闻信。"",",【格式】语言包键值行使用四空格。项目对 JSON 和 YAML 有单独的两空格规则，请按实际嵌套层级格式化，保持翻译字符串不变。,语言包新增键值行使用四空格，规范对 JSON 要求两个。
+Q010-G001,Q010,3,新增检查,apps/activitypub/src/views/Preferences/components/BlueskySharing.tsx,103,117,104,1,0,js.stop_tick,Polling logic performs one extra retry attempt beyond configured maximum,"        const confirmHandleInterval = setInterval(async () => {
+            if (retryCountRef.current >= MAX_CONFIRMATION_RETRIES) {
+                clearInterval(confirmHandleInterval);
+
+                toast.error('Something went wrong, please try again.');
+
+                await disableBlueskyMutation.mutateAsync();
+                setLoading(false);
+
+                return;
+            }
+
+            retryCountRef.current += 1;
+            confirmHandle();
+        }, CONFIRMATION_INTERVAL);",            if (retryCountRef.current >= MAX_CONFIRMATION_RETRIES) {,【功能】retryCountRef 在阈值检查之后递增，最后一次尝试结束后还要到下一次定时回调才清除计时器并处理超时。并不会多发一次请求。请确认这段等待是否必要，并测试达到 MAX_CONFIRMATION_RETRIES 后的实际超时时间。,达到上限后要等到下一次轮询才停。仅匹配超时延后，不认定多发请求。
+Q011-G001,Q011,6,新增检查,apps/shade/src/components/ui/filters.tsx,943,943,946,0,0,js.attr_quotes,Double-quoted string literal used in JSX attribute,"<div className=""flex items-center self-stretch border border-r-[0px] px-3 text-sm text-muted-foreground"">","            <div className=""flex items-center self-stretch border border-r-[0px] px-3 text-sm text-muted-foreground"">",【格式】本次改动的 className 属性值使用双引号。项目规定字符串用单引号，但现有 JSX 普遍使用双引号，请核对规范是否覆盖 JSX 属性，再决定是否随文件统一转换。,对应 className 双引号，JSX 是否豁免需查项目配置。
+Q013-G001,Q013,1,新增检查,apps/admin-x-framework/src/providers/framework-provider.tsx,90,90,90,1,0,js.children,JSX props ordered incorrectly,<FrameworkContext.Provider children={children} value={props} />,                <FrameworkContext.Provider children={children} value={props} />,【格式】Provider 把 children 显式写在 value 之前。为便于区分上下文值和子树，建议先声明 value，再用成对标签包裹子节点。,Provider 的 children 在 value 前，作为顺序建议。
+Q013-G002,Q013,3,新增检查,ghost/core/core/server/services/stats/ContentStatsService.js,100,105,82,0,0,js.lost_mapping,Missing source parameter in Tinybird API request,"// Only add location if defined
+if (options.location) {
+    tinybirdOptions.location = options.location;
+}
+
+// Only add UTM parameters if they are defined (not undefined/null)",            postType: options.post_type,【功能】重构 tinybirdOptions 时删除了 options.source 到 source 的映射。原先传入的空字符串也会转发，现在该筛选条件会被忽略。请恢复按 undefined 判断的转发并补空字符串测试。,构建同一个查询对象时删去 source 条件及其转发。
+Q014-G001,Q014,6,新增检查,src/Components/test/E2ETest/ServerRenderingTests/RedirectionTest.cs,8,8,9,0,0,cs.mixed_runner,MSTest dependency imported in xUnit test project,using Microsoft.VisualStudio.TestTools.UnitTesting;,using Microsoft.VisualStudio.TestTools.UnitTesting;,【格式】这个测试文件同时使用 xUnit 特性和 MSTest 命名空间。请统一使用项目的 xUnit 依赖，核对 Assert 等符号的解析，避免引入其他运行器。,同一测试文件引入 MSTest 命名空间并使用 xUnit。
+Q015-G001,Q015,3,新增检查,src/SignalR/server/StackExchangeRedis/test/RedisEndToEnd.cs,210,214,214,1,0,cs.teardown,Disposal order causing potential race condition,"await connection.InvokeAsync(""EchoUser"", ""*"", ""Hello, World!"").DefaultTimeout();
+Assert.Equal(""Hello, World!"", await tcs.Task.DefaultTimeout());
+
+await secondConnection.DisposeAsync().DefaultTimeout();
+await connection.DisposeAsync().DefaultTimeout();",            await connection.DisposeAsync().DefaultTimeout();,【功能】本次把 secondConnection 的释放移到了发起调用的 connection 之前。若前一次释放阻塞或抛出，发起方将无法释放。请核对未完成回调，并用 finally 保证两条连接都清理。,两条连接的释放顺序反转，涉及尚未清理的连接。
+Q015-G002,Q015,8,逐位置,src/SignalR/server/StackExchangeRedis/test/RedisEndToEnd.cs,186,186,188,0,0,cs8,Async test method name missing Async suffix,"public async Task CanSendAndReceiveUserMessagesUserNameWithPatternIsTreatedAsLiteral(HttpTransportType transportType, string protocolName)","    [QuarantinedTest(""https://github.com/dotnet/aspnetcore/issues/63582"")]",【格式】本次标记隔离的 CanSendAndReceiveUserMessagesUserNameWithPatternIsTreatedAsLiteral 返回 Task。按测试项目规范改为 CanSendAndReceiveUserMessagesUserNameWithPatternIsTreatedAsLiteralAsync，同时更新按名称筛选的配置。,按独立声明、文件或表达式核对原始片段。第 188 行有独立修改建议，单独归入位置展开。
+Q015-G003,Q015,9,逐位置,src/SignalR/server/StackExchangeRedis/test/RedisEndToEnd.cs,186,235,188,1,0,cs6,Test method missing Arrange/Act/Assert comments,"public async Task CanSendAndReceiveUserMessagesUserNameWithPatternIsTreatedAsLiteral(HttpTransportType transportType, string protocolName)
+{
+    using (StartVerifiableLog())
+    {
+        ...
+    }
+}","    [QuarantinedTest(""https://github.com/dotnet/aspnetcore/issues/63582"")]",【注释】本次隔离的测试 CanSendAndReceiveUserMessagesUserNameWithPatternIsTreatedAsLiteral 没有 Arrange、Act、Assert 分段。请标出准备数据、触发被测行为和检查结果的界限，便于排查测试不稳定的原因。,按独立声明、文件或表达式核对原始片段。第 188 行有独立修改建议，单独归入位置展开。
+Q017-G001,Q017,8,逐位置,src/Components/Web/test/Forms/DisplayNameTest.cs,38,38,37,0,1,cs8,Async test method name missing Async suffix,    public async Task DisplaysPropertyNameWhenNoAttributePresent(),    public async Task DisplaysPropertyNameWhenNoAttributePresent(),【格式】DisplaysPropertyNameWhenNoAttributePresent 返回 Task。按项目约定将方法名改成 DisplaysPropertyNameWhenNoAttributePresentAsync，并检查调用方与按名筛选的测试。,按独立声明、文件或表达式核对原始片段。第 37 行有独立修改建议，单独归入位置展开。
+Q017-G002,Q017,9,逐位置,src/Components/Web/test/Forms/DisplayNameTest.cs,64,64,59,0,1,cs8,Async test method name missing Async suffix,    public async Task DisplaysDisplayAttributeName(),    public async Task DisplaysDisplayAttributeName(),【格式】DisplaysDisplayAttributeName 返回 Task。按项目约定将方法名改成 DisplaysDisplayAttributeNameAsync，并检查调用方与按名筛选的测试。,按独立声明、文件或表达式核对原始片段。第 59 行有独立修改建议，单独归入位置展开。
+Q017-G003,Q017,10,逐位置,src/Components/Web/test/Forms/DisplayNameTest.cs,90,90,81,0,1,cs8,Async test method name missing Async suffix,    public async Task DisplaysDisplayNameAttributeName(),    public async Task DisplaysDisplayNameAttributeName(),【格式】DisplaysDisplayNameAttributeName 返回 Task。按项目约定将方法名改成 DisplaysDisplayNameAttributeNameAsync，并检查调用方与按名筛选的测试。,按独立声明、文件或表达式核对原始片段。第 81 行有独立修改建议，单独归入位置展开。
+Q017-G004,Q017,11,逐位置,src/Components/Web/test/Forms/DisplayNameTest.cs,116,116,103,0,1,cs8,Async test method name missing Async suffix,    public async Task DisplayAttributeTakesPrecedenceOverDisplayNameAttribute(),    public async Task DisplayAttributeTakesPrecedenceOverDisplayNameAttribute(),【格式】DisplayAttributeTakesPrecedenceOverDisplayNameAttribute 返回 Task。按项目约定将方法名改成 DisplayAttributeTakesPrecedenceOverDisplayNameAttributeAsync，并检查调用方与按名筛选的测试。,按独立声明、文件或表达式核对原始片段。第 103 行有独立修改建议，单独归入位置展开。
+Q017-G005,Q017,12,逐位置,src/Components/Web/test/Forms/DisplayNameTest.cs,143,143,126,0,1,cs8,Async test method name missing Async suffix,    public async Task WorksWithDifferentPropertyTypes(),    public async Task WorksWithDifferentPropertyTypes(),【格式】WorksWithDifferentPropertyTypes 返回 Task。按项目约定将方法名改成 WorksWithDifferentPropertyTypesAsync，并检查调用方与按名筛选的测试。,按独立声明、文件或表达式核对原始片段。第 126 行有独立修改建议，单独归入位置展开。
+Q017-G006,Q017,13,逐位置,src/Components/Web/test/Forms/DisplayNameTest.cs,145,145,159,0,1,cs8,Async test method name missing Async suffix,    public async Task SupportsLocalizationWithResourceType(),    public async Task SupportsLocalizationWithResourceType(),【格式】SupportsLocalizationWithResourceType 返回 Task。按项目约定将方法名改成 SupportsLocalizationWithResourceTypeAsync，并检查调用方与按名筛选的测试。,按独立声明、文件或表达式核对原始片段。第 159 行有独立修改建议，单独归入位置展开。
+Q017-G007,Q017,14,逐位置,src/Components/Web/test/Forms/DisplayNameTest.cs,166,166,176,0,1,cs8,Async helper method name missing Async suffix,    private static async Task<string> RenderAndGetOutput(TestHostComponent rootComponent),    private static async Task<string> RenderAndGetOutput(TestHostComponent rootComponent),【格式】RenderAndGetOutput 返回 Task<string>。按项目约定将方法名改成 RenderAndGetOutputAsync，并检查调用方与按名筛选的测试。,按独立声明、文件或表达式核对原始片段。第 176 行有独立修改建议，单独归入位置展开。
+Q018-G002,Q018,1,新增检查,src/Components/Server/test/Circuits/ServerComponentDeserializerTest.cs,9,11,10,1,0,cs.namespace,Traditional namespace declaration with braces,"using Microsoft.AspNetCore.Components.Endpoints;
+using Microsoft.AspNetCore.DataProtection;
+using Microsoft.Extensions.Logging.Abstractions;
+
+namespace Microsoft.AspNetCore.Components.Server.Circuits
+{
+    public class ServerComponentDeserializerTest
+    {",namespace Microsoft.AspNetCore.Components.Server.Circuits,【格式】本次将唯一的文件作用域命名空间改成了块级声明。项目规范要求使用文件作用域，请保留分号形式并移除对应的外层花括号。,单命名空间从文件作用域变成块级，按声明规范配对。
+Q018-G003,Q018,2,新增检查,src/Components/Server/test/Circuits/ServerComponentDeserializerTest.cs,121,124,124,1,0,cs.strong_type,Incorrect type conversion in generic component parameter assertion,"var parameters = deserializedDescriptor.Parameters.ToDictionary();
+Assert.Single(parameters);
+Assert.Contains(""Value"", parameters.Keys);
+Assert.Equal(42, Convert.ToInt64(parameters[""Value""]!, CultureInfo.InvariantCulture));","        Assert.Equal(42, Convert.ToInt64(parameters[""Value""]!, CultureInfo.InvariantCulture));",【功能】测试目标是 int，但断言先用 ToInt64 扩宽或转换了实际值，其他能转成相同数字的类型也会通过。若要验证反序列化保留类型，请先断言 int 类型再比较数值。,int 类型验证中使用 ToInt64 转换。
+Q018-G001,Q018,4,新增检查,src/Components/Endpoints/test/EndpointHtmlRendererTest.cs,833,838,838,1,0,cs.generic_marker,Generic type parameter mismatch in component marker validation,"var preamble = match.Groups[""preamble""].Value;
+var preambleMarker = JsonSerializer.Deserialize<ComponentMarker>(preamble, ServerComponentSerializationSettings.JsonSerializationOptions);
+Assert.NotNull(preambleMarker.PrerenderId);
+Assert.Equal(""webassembly"", preambleMarker.Type);
+Assert.Equal(typeof(GenericComponent<string>).Assembly.GetName().Name, preambleMarker.Assembly);
+Assert.Equal(typeof(GenericComponent<string>).FullName, preambleMarker.TypeName);","        Assert.Equal(typeof(GenericComponent<string>).FullName, preambleMarker.TypeName);",【功能】本例渲染的是 GenericComponent<int>，却断言 preambleMarker 的类型名为 GenericComponent<string>。请用与渲染入参相同的封闭泛型类型校验标记。,渲染 int，预期组件标记却用 string。
+Q018-G004,Q018,6,逐位置,src/Components/Endpoints/test/EndpointHtmlRendererTest.cs,738,786,739,1,1,cs8,Async test method missing Async suffix,"[Fact]
+public async Task CanRender_ClosedGenericComponent_ServerMode()",    public async Task CanRender_ClosedGenericComponent_ServerMode(),【格式】CanRender_ClosedGenericComponent_ServerMode 返回 Task。按项目约定将方法名改成 CanRender_ClosedGenericComponent_ServerModeAsync，并检查调用方与按名筛选的测试。,按独立声明、文件或表达式核对原始片段。第 739 行有独立修改建议，单独归入位置展开。
+Q018-G005,Q018,7,逐位置,src/Components/Endpoints/test/EndpointHtmlRendererTest.cs,788,836,778,0,1,cs8,Async test method missing Async suffix,"[Fact]
+public async Task CanPrerender_ClosedGenericComponent_ServerMode()",    public async Task CanPrerender_ClosedGenericComponent_ServerMode(),【格式】CanPrerender_ClosedGenericComponent_ServerMode 返回 Task。按项目约定将方法名改成 CanPrerender_ClosedGenericComponent_ServerModeAsync，并检查调用方与按名筛选的测试。,按独立声明、文件或表达式核对原始片段。第 778 行有独立修改建议，单独归入位置展开。
+Q018-G006,Q018,8,逐位置,src/Components/Endpoints/test/EndpointHtmlRendererTest.cs,838,878,817,0,1,cs8,Async test method missing Async suffix,"[Fact]
+public async Task CanPrerender_ClosedGenericComponent_ClientMode()",    public async Task CanPrerender_ClosedGenericComponent_ClientMode(),【格式】CanPrerender_ClosedGenericComponent_ClientMode 返回 Task。按项目约定将方法名改成 CanPrerender_ClosedGenericComponent_ClientModeAsync，并检查调用方与按名筛选的测试。,按独立声明、文件或表达式核对原始片段。第 817 行有独立修改建议，单独归入位置展开。
+Q019-G001,Q019,2,新增检查,src/Components/WebAssembly/WebAssembly.Authentication/src/RemoteAuthenticatorViewCore.cs,281,281,281,1,0,cs.null_path,Logout validation incorrectly rejects valid logout requests when HistoryEntryState is null,"private async Task ProcessLogOut(string returnUrl)
+{
+    if (!ValidateSignOutRequestState())
+    {
+        Log.LogoutOperationInitiatedExternally(Logger);
+        Navigation.NavigateTo(ApplicationPaths.LogOutFailedPath, AuthenticationNavigationOptions with { HistoryEntryState = ""The logout was not initiated from within the page."" });
+        return;
+    }",        if (!ValidateSignOutRequestState()),【功能】原来 Navigation.HistoryEntryState 为空时会调用 SignOutManager.ValidateSignOutState，现在统一依赖 ValidateSignOutRequestState。请验证没有历史状态的合法请求是否被拒绝，保留必要的兼容验证。,历史状态为空时的兼容验证分支被删除。
+Q021-G001,Q021,4,新增检查,src/OpenApi/gen/XmlCommentGenerator.Emitter.cs,464,479,479,1,0,cs.description_order,RequestBody description set after iteration may use stale or modified description value,"if (operation.RequestBody is not null)
+{
+    if (propertyComment.Examples?.FirstOrDefault() is { } jsonString)
+    {
+        var content = operation.RequestBody.Content?.Values;
+        if (content is null)
+        {
+            continue;
+        }
+        var parsedExample = jsonString.Parse();
+        foreach (var mediaType in content)
+        {
+            mediaType.Example = parsedExample;
+        }
+    }
+    operation.RequestBody.Description = description;
+}",                                operation.RequestBody.Description = description;,【功能】operation.RequestBody.Description 的赋值移到示例处理循环之后。若示例处理提前退出或抛出，描述将不再写入。请核对失败场景，避免独立的描述信息依赖示例是否成功。,写描述的时机由处理示例前变为处理后。
+Q021-G002,Q021,8,新增检查,src/OpenApi/test/Microsoft.AspNetCore.OpenApi.SourceGenerators.Tests/snapshots/OperationTests.SupportsRouteParametersFromControllers#OpenApiXmlCommentSupport.generated.verified.cs,13,44,15,1,0,cs.namespace_template,New snapshot uses block-scoped namespaces instead of file-scoped,"namespace System.Runtime.CompilerServices
+{
+    ...
+}
+
+namespace Microsoft.AspNetCore.OpenApi.Generated
+{
+    ...
+}",namespace System.Runtime.CompilerServices,【格式】这个快照使用块级命名空间，与文件作用域规范不同。同一文件有多段命名空间时不能直接替换为分号，请在生成模板层决定拆分输出或明确生成文件豁免。,生成快照使用块级命名空间，仅要求核对生成规范。
+Q024-G001,Q024,1,新增检查,packages/features/pbac/services/permission-check.service.ts,1,6,6,1,0,js.direct_rpc,Features package imports from trpc,"import { FeaturesRepository } from ""@calcom/features/flags/features.repository"";
+import { MembershipRepository } from ""@calcom/features/membership/repositories/MembershipRepository"";
+import logger from ""@calcom/lib/logger"";
+import prisma from ""@calcom/prisma"";
+import type { MembershipRole } from ""@calcom/prisma/enums"";
+import { TRPCError } from ""@trpc/server"";","import { TRPCError } from ""@trpc/server"";",【格式】功能包直接依赖 @trpc/server，把业务层绑定到 RPC 框架。请确认项目的依赖边界是否覆盖外部框架包。若只需表达业务异常，建议在适配层转换。,同一功能包直接从 @trpc/server 引入 TRPCError，层次边界待确认。
+Q026-G001,Q026,8,逐位置,apps/api/v2/src/lib/repositories/prisma-booking-reference.repository.ts,1,10,7,1,1,web1,Repository file uses disallowed .repository.ts suffix and is not PascalCase,export class PrismaBookingReferenceRepository extends BasePrismaBookingReferenceRepository {,export class PrismaBookingReferenceRepository extends BasePrismaBookingReferenceRepository {,【格式】导出类 PrismaBookingReferenceRepository 位于 prisma-booking-reference.repository.ts。项目要求仓储类和文件同名并带 Prisma 前缀，请统一为 PrismaBookingReferenceRepository 和 PrismaBookingReferenceRepository.ts，同步修改导入。,按独立声明、文件或表达式核对原始片段。第 7 行有独立修改建议，单独归入位置展开。
+Q026-G002,Q026,9,逐位置,apps/api/v2/src/lib/repositories/prisma-profile.repository.ts,1,10,7,1,1,web1,Repository file uses disallowed .repository.ts suffix and is not PascalCase,export class PrismaProfileRepository extends BasePrismaProfileRepository {,export class PrismaProfileRepository extends BasePrismaProfileRepository {,【格式】导出类 PrismaProfileRepository 位于 prisma-profile.repository.ts。项目要求仓储类和文件同名并带 Prisma 前缀，请统一为 PrismaProfileRepository 和 PrismaProfileRepository.ts，同步修改导入。,按独立声明、文件或表达式核对原始片段。第 7 行有独立修改建议，单独归入位置展开。
+Q026-G003,Q026,10,逐位置,packages/features/bookingReference/repositories/BookingReferenceRepository.ts,18,18,18,1,1,web1,Repository class/file does not follow required Prisma<Entity>Repository naming,export class BookingReferenceRepository implements IBookingReferenceRepository {,export class BookingReferenceRepository implements IBookingReferenceRepository {,【格式】导出类 BookingReferenceRepository 位于 BookingReferenceRepository.ts。项目要求仓储类和文件同名并带 Prisma 前缀，请统一为 PrismaBookingReferenceRepository 和 PrismaBookingReferenceRepository.ts，同步修改导入。,按独立声明、文件或表达式核对原始片段。第 18 行有独立修改建议，单独归入位置展开。
+Q026-G004,Q026,11,逐位置,packages/features/bookings/repositories/BookingRepository.ts,334,334,347,0,1,web1,Repository class/file does not follow required Prisma<Entity>Repository naming,export class BookingRepository implements IBookingRepository {,export class BookingRepository implements IBookingRepository {,【格式】导出类 BookingRepository 位于 BookingRepository.ts。项目要求仓储类和文件同名并带 Prisma 前缀，请统一为 PrismaBookingRepository 和 PrismaBookingRepository.ts，同步修改导入。,按独立声明、文件或表达式核对原始片段。第 347 行有独立修改建议，单独归入位置展开。
+Q026-G005,Q026,12,逐位置,packages/features/profile/repositories/ProfileRepository.ts,100,100,100,1,1,web1,Repository class/file does not follow required Prisma<Entity>Repository naming,export class ProfileRepository implements IProfileRepository {,export class ProfileRepository implements IProfileRepository {,【格式】导出类 ProfileRepository 位于 ProfileRepository.ts。项目要求仓储类和文件同名并带 Prisma 前缀，请统一为 PrismaProfileRepository 和 PrismaProfileRepository.ts，同步修改导入。,按独立声明、文件或表达式核对原始片段。第 100 行有独立修改建议，单独归入位置展开。
+Q027-G002,Q027,7,新增检查,docs/api-reference/v2/openapi.json,31718,31727,31729,0,0,json.layout,JSON formatting deviates from expected formatter output (indentation removed),"'-        ""required"": [
++""required"": [","""required"": [",【格式】嵌套数组的键被移到了第一列，与相邻属性不对齐。请在不改变数组内容和层级的前提下恢复缩进，并检查生成工具的格式选项。,同一 JSON 数组属性从八空格移到首列。
+Q028-G002,Q028,3,新增检查,companion/components/event-type-detail/tabs/BasicsTab.tsx,257,276,270,1,0,js.prefix_format,URL prefix displays protocol in read-only text field causing visual corruption,"                {(() => {
+                  // Parse bookingUrl to get domain prefix (e.g., ""i.cal.com/"" or ""cal.com/username/"")
+                  if (props.bookingUrl) {
+                    try {
+                      const url = new URL(props.bookingUrl);
+                      // Get path without the last segment (slug)
+                      const pathParts = url.pathname.split(""/"").filter(Boolean);
+                      pathParts.pop(); // Remove slug
+                      // Compute prefix outside try/catch for React Compiler
+                      let prefix = ""/"";
+                      if (pathParts.length > 0) {
+                        prefix = `/${pathParts.join(""/"")}/`;
+                      }
+                      return `${url.protocol}//${url.hostname}${prefix}`;
+                    } catch {
+                      // fallback
+                    }
+                  }
+                  return `cal.com/${props.username}/`;
+                })()}",                      return `${url.protocol}//${url.hostname}${prefix}`;,【功能】这里的显示前缀包含协议和双斜线，与注释里的纯域名前缀不同。请核对输入框是否另有协议区域，显示时避免重复或挤占可用宽度，并将完整链接留给复制操作。,同一只读显示前缀包含协议。
+Q028-G001,Q028,5,新增检查,companion/app/(tabs)/(bookings)/index.tsx,74,74,74,1,0,js.jsx_width,Line exceeds 110-character limit (Biome formatting rule),"className={`text-sm ${selectedEventTypeId !== null ? ""text-[#000000] font-semibold"" : ""text-[#333]""}`}
+","                  className={`text-sm ${selectedEventTypeId !== null ? ""text-[#000000] font-semibold"" : ""text-[#333]""}`}",【格式】这个条件类名表达式长 120 列，超出 110 列。请拆分条件分支或提取类名变量。,条件类名表达式实测 120 列。
+Q029-G001,Q029,1,新增检查,apps/api/v2/src/modules/teams/invite/controllers/teams-invite.controller.ts,21,21,21,1,0,js.bypass_facade,Direct import from features package,"import { TeamService } from ""@calcom/features/ee/teams/services/teamService"";","import { TeamService } from ""@calcom/features/ee/teams/services/teamService"";",【格式】控制器已使用平台统一入口，又直接导入 @calcom/features/ee/teams/services/teamService。请核对该服务是否已由平台层导出，避免绕过统一依赖边界。,同一控制器绕过统一入口直接导入 features 服务。
+Q029-G002,Q029,2,新增检查,apps/api/v2/src/modules/teams/invite/controllers/teams-invite.controller.ts,31,32,32,1,0,js.role_contract,Insufficient authorization - regular members can create invite links,"'  @Post(""/invite"")
+  @Roles(""TEAM_MEMBER"")
+  @ApiOperation({ summary: ""Create team invite link"" })
+  @HttpCode(HttpStatus.OK)
+  async createInvite(","'  @Roles(""TEAM_MEMBER"")",【功能】POST /invite 声明允许 TEAM_MEMBER，teams-invite.controller.e2e-spec.ts 的非管理员用例却要求返回 403。请核实角色守卫是否另有管理权限检查，并统一实现和测试的访问约定。,同一路由的角色声明与非管理员应返回 403 的测试冲突。
+Q030-G001,Q030,3,新增检查,packages/features/selectedCalendar/repositories/SelectedCalendarRepository.ts,41,47,41,1,0,js.empty_predicate,Empty suffix array incorrectly bypasses generic calendar filtering,"        AND: genericCalendarSuffixes?.length
+          ? genericCalendarSuffixes?.map((suffix) => ({
+              NOT: { externalId: { endsWith: suffix } },
+            }))
+          : undefined,",        AND: genericCalendarSuffixes?.length,【功能】当 genericCalendarSuffixes 是空数组时，AND 被整个省略。请区分未传筛选项和显式空列表，并验证 ORM 的空条件行为，尤其是本应排除部分记录的查询。,空数组走 undefined，筛选条件被省略。是否应区分两者待核。
+Q031-G001,Q031,5,逐位置,apps/web/components/ui/LimitedBadges.tsx,91,99,92,1,1,js.parameter,Unused parameter `index` in map callback,"{hiddenItems.map((item, index) => (
+  <span
+    key={item.label}
+    className=""text-default cursor-pointer text-sm hover:text-emphasis"">
+    {item.label}
+  </span>
+))}","              {hiddenItems.map((item, index) => (",【格式】hiddenItems 的map 回调声明了第二个参数 index，函数体没有读取它。若无需索引，请移除这个尾参数。,按独立声明、文件或表达式核对原始片段。第 92 行有独立修改建议，单独归入位置展开。
+Q032-G001,Q032,1,新增检查,apps/web/modules/event-types/components/EventTypeWebWrapper.tsx,236,251,236,1,0,js.indent,Incorrect indentation width in JSX,"    setup: (
+        <EventSetupTab
+            eventType={eventType}
+            locationOptions={locationOptions}
+            team={team}
+            teamMembers={teamMembers}
+            destinationCalendar={destinationCalendar}
+        />
+    ),
+    availability: (
+        <EventAvailabilityTab
+            eventType={eventType}
+            isTeamEvent={!!team}
+            user={user}
+            teamMembers={teamMembers}
+        />
+    ),",        <EventSetupTab,【格式】此 JSX 从属性值到组件、再到组件属性连续两级各增加四空格。项目要求每级两个空格，请从 6 个空格的缩进开始调整这段 JSX。,同一 JSX 组件和属性连续两个层级增加四空格。
+Q032-G002,Q032,7,逐位置,apps/web/modules/event-types/components/tabs/recurring/EventRecurringWebWrapper.tsx,7,7,8,0,1,web4,Default export used in non-page/layout component file,export default EventRecurringWebWrapper;,export default EventRecurringWebWrapper;,【格式】EventRecurringWebWrapper.tsx 是普通模块，按项目约定使用具名导出。请把默认导出及其导入方一起迁移，保留页面和布局入口的例外。,按独立声明、文件或表达式核对原始片段。第 8 行有独立修改建议，单独归入位置展开。
+Q033-G002,Q033,4,新增检查,packages/features/bookings/lib/handleConfirmation.ts,268,285,279,1,0,js.event_order,Race condition in recurring booking acceptance audit logging,"    const teamId = await getTeamIdFromEventType({
+      eventType: {
+        team: { id: eventType?.teamId ?? null },
+        parentId: eventType?.parentId ?? null,
+      },
+    });
+
+    const triggerForUser = !teamId || (teamId && eventType?.parentId);
+    const userId = triggerForUser ? booking.userId : null;
+    const orgId = await getOrgIdFromMemberOrTeamId({ memberId: userId, teamId });
+
+    await fireBookingAcceptedEvent({
+      actor,
+      acceptedBookings,
+      organizationId: orgId ?? null,
+      actionSource,
+      tracingLogger,
+    });
+
+    const updateBookingsPromise = unconfirmedRecurringBookings.map((recurringBooking) =>",    await fireBookingAcceptedEvent({,【功能】在写入 unconfirmedRecurringBookings 的 ACCEPTED 状态之前就发送 BookingAccepted 事件。订阅方可能读到旧状态，且写入失败后已产生成功事件。请在持久化完成后再通知。,接受事件在对应批次的状态写入前发出。
+Q033-G001,Q033,6,新增检查,packages/features/booking-audit/lib/service/BookingAuditTaskerProducerService.ts,404,418,405,1,0,js.indent,Indentation uses 4 spaces instead of 2,"    async queueBulkRejectedAudit(params: {
+        bookings: Array<{
+            bookingUid: string;
+            data: z.infer<typeof RejectedAuditActionService.latestFieldsSchema>;
+        }>;
+        actor: Actor;
+        organizationId: number | null;
+        source: ActionSource;
+        operationId?: string | null;
+    }): Promise<void> {
+        await this.queueBulkTask({
+            ...params,
+            action: RejectedAuditActionService.TYPE,
+        });
+    }",    async queueBulkRejectedAudit(params: {,【格式】参数对象和内部数组元素的类型声明连续两级各增加四个空格。请按项目要求每级增加两个空格，统一方法体及嵌套类型。,参数类型的嵌套层级用了四空格。
+Q035-G002,Q035,1,新增检查,packages/platform/atoms/event-types/hooks/useTeamMembersWithSegmentPlatform.tsx,13,13,27,0,0,js.moved_import,Atoms imports from trpc/react package,"import type {
+  ApiResponse,
+  ApiSuccessResponse,
+  TeamMemberDto,
+  FindTeamMembersMatchingAttributeOutputDto,
+} from ""@calcom/platform-types"";
+import { trpc } from ""@calcom/trpc/react"";
+
+import { useAtomsContext } from ""../../hooks/useAtomsContext"";
+import http from ""../../lib/http"";",export const useProcessTeamMembersData = ({,【格式】把 useProcessTeamMembersData 导出给 useTeamMembersWithSegment.tsx 后，trpc 的调用已移出本包，tsconfig.json 也删掉对应引用。本模块仍直接导入 @calcom/trpc/react 且不再使用，请删除残留导入，避免继续依赖上层模块。,新导出方法供上层调用，包配置已移除 trpc/react 引用，原模块仍有该直接导入。
+Q037-G003,Q037,6,新增检查,packages/features/feature-opt-in/services/IFeatureOptInService.ts,45,45,47,0,1,js.union_width,Line exceeds 110-character limit,"| { teamId: number; featureId: FeatureId; state: ""enabled"" | ""disabled""; assignedBy: number; scope?: OptInFeatureScope }","      | { teamId: number; featureId: FeatureId; state: ""enabled"" | ""disabled""; assignedBy: number; scope?: OptInFeatureScope }",【格式】该联合类型成员共 126 个字符，超过 110 列，请将各个属性分行。,核对实际代码行与标注片段，确实超过 110 列。
+Q037-G002,Q037,7,新增检查,packages/features/feature-opt-in/services/FeatureOptInService.ts,268,268,284,0,1,js.union_width,Line exceeds 110-character limit,"| { teamId: number; featureId: FeatureId; state: ""enabled"" | ""disabled""; assignedBy: number; scope?: OptInFeatureScope }","      | { teamId: number; featureId: FeatureId; state: ""enabled"" | ""disabled""; assignedBy: number; scope?: OptInFeatureScope }",【格式】该联合类型成员共 126 个字符，超过 110 列，请将各个属性分行。,核对实际代码行与标注片段，确实超过 110 列。
+Q037-G001,Q037,8,新增检查,packages/features/feature-opt-in/services/FeatureOptInService.test.ts,84,84,84,1,1,js.fixture_width,Line exceeds 110-character limit,"featureIds: [""test-feature-1"", ""test-feature-2"", ""org-only-feature"", ""team-only-feature"", ""user-only-feature""],","        featureIds: [""test-feature-1"", ""test-feature-2"", ""org-only-feature"", ""team-only-feature"", ""user-only-feature""],",【格式】该数组声明占 119 列，超过 110 列，请在方括号内按元素分行。,核对实际代码行与标注片段，确实超过 110 列。
+Q038-G001,Q038,6,新增检查,apps/web/test/lib/getSchedule/expects.ts,1,1,4,0,0,js.test_import,Test imports Jest-specific library (jest-diff),"import { diff } from ""jest-diff"";","import type { Slot } from ""@calcom/atoms/booker/types"";",【格式】调整测试依赖时请核对同组导入。断言使用 Vitest，差异比较仍直接依赖 jest-diff。若项目要求统一测试依赖，请评估替换成当前版本提供的 Vitest 工具。,同一测试文件的导入组同时包含 Vitest 与 jest-diff。
+Q039-G001,Q039,1,新增检查,packages/platform/types/bookings/2024-08-13/outputs/get-booking-recordings.output.ts,1,6,6,1,0,js.types_upstream,Types package imports from features,"import { ApiProperty } from ""@nestjs/swagger"";
+import { Type } from ""class-transformer"";
+import { IsEnum, ValidateNested, IsNumber, IsString, IsOptional, IsUrl } from ""class-validator"";
+
+import { SUCCESS_STATUS, ERROR_STATUS } from ""@calcom/platform-constants"";
+import type { BookingRepository } from ""@calcom/features/bookings/lib/BookingRepository"";","import type { BookingRepository } from ""@calcom/features/bookings/lib/BookingRepository"";",【格式】公共类型包直接依赖 @calcom/features/bookings/lib/BookingRepository。即使用 import type 消除了运行时引用，发布声明仍可能需要上层包。请考虑下移共享类型。,类型包直接引用功能包，声明依赖方向相同。
+Q040-G001,Q040,3,新增检查,api/core/workflow/nodes/variable_assigner/v1/node.py,102,112,104,1,0,py.cleared_input,Incorrect input value used in NodeRunResult for CLEAR mode,"# Prepare input value for result
+if self.node_data.write_mode == WriteMode.CLEAR:
+    result_input_value = updated_variable.to_object()
+else:
+    result_input_value = income_value.to_object()
+
+return NodeRunResult(
+    status=WorkflowNodeExecutionStatus.SUCCEEDED,
+    inputs={
+        ""value"": result_input_value,
+    },",            result_input_value = updated_variable.to_object(),【功能】清空分支把更新后的 updated_variable 当作输入记录，其他模式却记录来源值。请明确清空操作的输入约定，避免日志把清空后的状态当作用户输入。,CLEAR 模式将更新后的值用作输入。
+Q040-G002,Q040,4,新增检查,api/tests/unit_tests/core/workflow/graph_engine/test_streaming_conversation_variables.py,68,72,71,1,0,py.sequence,Test uses list equality instead of tuple conversion for event selector,"conv_var_chunk_events = [
+    event
+    for event in events
+    if isinstance(event, NodeRunStreamChunkEvent) and event.selector == [""conversation"", ""conv_var""]
+]","        if isinstance(event, NodeRunStreamChunkEvent) and event.selector == [""conversation"", ""conv_var""]",【功能】event.selector 与列表字面量直接比较。即便元素相同，元组也不会等于列表。如果契约允许不同序列类型，请在断言两侧统一成 tuple，并覆盖元组输入。,测试直接用列表比较可能是另一种序列的 selector。
+Q041-G001,Q041,2,新增检查,web/app/components/app/configuration/config-var/config-modal/index.tsx,136,139,138,1,0,js.raw_json,JSON schema not normalized before storage,"    try {
+      const v = JSON.parse(value)
+      handlePayloadChange('json_schema')(value)
+      return True
+    }",      handlePayloadChange('json_schema')(value),【功能】json_schema 以前用 JSON.stringify 序列化后写入，现在解析成功后仍保存原始 value。仅调整空格或缩进也会形成不同的保存值，请确认是否应维持规范化存储。,解析后仍存原始文本，丢失规范化步骤。
+Q042-G001,Q042,6,逐位置,api/tests/unit_tests/core/workflow/nodes/template_transform/template_transform_node_spec.py,463,467,467,1,1,py1,New pytest test function missing type annotations,"'@patch(
+    ""core.workflow.nodes.template_transform.template_transform_node.CodeExecutorJinja2TemplateRenderer.render_template""
+)
+def test_run_with_nested_dict_values(self, mock_execute, mock_graph, mock_graph_runtime_state, graph_init_params):
+    """"""Test _run with nested dictionary variable values.""""""","    def test_run_with_nested_dict_values(self, mock_execute, mock_graph, mock_graph_runtime_state, graph_init_params):",【格式】函数 test_run_with_nested_dict_values 的签名需要补全。参数 mock_execute、mock_graph、mock_graph_runtime_state、graph_init_params 缺少类型。若只执行操作，请将返回类型标为 -> None。,按独立声明、文件或表达式核对原始片段。第 467 行有独立修改建议，单独归入位置展开。
+Q042-G007,Q042,7,逐位置,api/tests/unit_tests/core/workflow/nodes/template_transform/template_transform_node_spec.py,595,601,662,0,1,py1,New pytest test function missing type annotations,"'@patch(
+    ""core.workflow.nodes.template_transform.template_transform_node.CodeExecutorJinja2TemplateRenderer.render_template""
+)
+def test_run_with_string_concatenation(
+    self, mock_execute, mock_graph, mock_graph_runtime_state, graph_init_params
+):
+    """"""Test _run with string concatenation.""""""",    def test_run_with_string_concatenation(,【格式】函数 test_run_with_string_concatenation 的签名需要补全。参数 mock_execute、mock_graph、mock_graph_runtime_state、graph_init_params 缺少类型。若只执行操作，请将返回类型标为 -> None。,按独立声明、文件或表达式核对原始片段。第 662 行有独立修改建议，单独归入位置展开。
+Q043-G001,Q043,3,新增检查,api/core/app/apps/advanced_chat/app_runner.py,204,206,205,1,0,py.persistence_order,Conversation variable persistence layer registered before persistence layer causing event ordering issue,"conversation_variable_layer = ConversationVariablePersistenceLayer(conversation_variable_updater_factory())
+workflow_entry.graph_engine.layer(conversation_variable_layer)
+workflow_entry.graph_engine.layer(persistence_layer)",        workflow_entry.graph_engine.layer(conversation_variable_layer),【功能】conversation_variable_layer 先于 persistence_layer 注册。若各层按注册顺序处理同一事件，主记录持久化失败前附属数据可能已经写入。请明确执行顺序并覆盖中途失败。,两个持久化层的注册顺序相同，实际执行顺序待验证。
+Q043-G002,Q043,5,新增检查,api/services/conversation_variable_updater.py,13,15,18,0,0,py.scope,ConversationVariable query missing tenant_id filter,"stmt = select(ConversationVariable).where(
+    ConversationVariable.id == variable.id, ConversationVariable.conversation_id == conversation_id
+)",        session = Session(db.engine),【功能】此处 ConversationVariable 的查询仅按记录和会话标识选择。请核实上层已限制租户范围，若存储层要求显式租户条件，应在同一查询中补齐并覆盖跨租户隔离测试。,查询条件中没有租户字段，需核实上层的隔离保证。
+Q043-G003,Q043,6,新增检查,api/tests/unit_tests/core/app/layers/test_pause_state_persist_layer.py,67,67,70,0,0,py.constructor,Missing return type annotation on __init__,"def __init__(self, variables: dict[tuple[str, str], object] | None = None):","    def get(self, selector: Sequence[str]) -> Segment | None:",【格式】MockReadOnlyVariablePool.get 对 _variables 的读取已标注返回类型，但初始化该字段的第 67 行 __init__ 仍缺少 -> None。请同步补齐这一对签名。,新读取方法和原构造器使用同一字段，明确定位到第 67 行缺失的返回类型。
+Q047-G001,Q047,2,新增检查,web/context/query-client.tsx,19,23,21,1,0,js.tool_order,Devtools rendered before application children causes layout issues,"  return (
+    <QueryClientProvider client={client}>
+      <TanStackDevtoolsLoader />
+      {children}
+    </QueryClientProvider>
+  )",      <TanStackDevtoolsLoader />,【格式】调试工具作为 Provider 的第一个子节点，排在业务子树之前。请核对它加载时是否阻塞渲染，建议把调试入口放在 children 之后，并在生产构建中验证其不会挂载。,工具加载器作为 Provider 的首个子节点，排在业务子树之前。
+Q049-G002,Q049,4,新增检查,api/services/billing_service.py,380,383,382,1,0,py.log_count,Incorrect cache count in observability logging,"                        logger.info(
+                            ""get_plan_bulk_with_cache: cached %s new tenant plans to Redis"",
+                            len(bulk_plans),
+                        )","                            len(bulk_plans),",【功能】日志把 bulk_plans 的总数写成新增缓存数，和候选子集 plans_to_cache 的口径不同。请按实际提交成功的新增条目计数，并覆盖部分命中的情况。,缓存日志统计全集而非新增集合。
+Q049-G003,Q049,7,逐位置,api/tests/test_containers_integration_tests/services/test_billing_service.py,37,40,35,0,1,py1,Helper function missing return type annotation,"def _create_test_plan_data(self, plan: str = ""sandbox"", expiration_date: int = 1735689600):
+    """"""Helper to create test SubscriptionPlan data.""""""
+    return {""plan"": plan, ""expiration_date"": expiration_date}","    def _create_test_plan_data(self, plan: str = ""sandbox"", expiration_date: int = 1735689600):",【格式】函数 _create_test_plan_data 的签名需要补全。请给返回值标注类型。,按独立声明、文件或表达式核对原始片段。第 35 行有独立修改建议，单独归入位置展开。
+Q049-G004,Q049,8,逐位置,api/tests/test_containers_integration_tests/services/test_billing_service.py,42,44,39,0,1,py1,Helper function missing return type annotation (and uses unparameterized dict),"def _set_cache(self, tenant_id: str, plan_data: dict, ttl: int = 600):
+    """"""Helper to set cache data in Redis.""""""","    def _set_cache(self, tenant_id: str, plan_data: dict, ttl: int = 600):",【格式】函数 _set_cache 的签名需要补全。若只执行操作，请将返回类型标为 -> None。,按独立声明、文件或表达式核对原始片段。第 39 行有独立修改建议，单独归入位置展开。
+Q049-G005,Q049,9,逐位置,api/tests/test_containers_integration_tests/services/test_billing_service.py,48,50,45,0,1,py1,Helper function missing return type annotation,"def _get_cache(self, tenant_id: str):
+    """"""Helper to get cache data from Redis.""""""","    def _get_cache(self, tenant_id: str):",【格式】函数 _get_cache 的签名需要补全。请给返回值标注类型。,按独立声明、文件或表达式核对原始片段。第 45 行有独立修改建议，单独归入位置展开。
+Q049-G006,Q049,10,逐位置,api/tests/test_containers_integration_tests/services/test_billing_service.py,60,61,55,0,1,py1,Test function missing parameter and return type annotations,"def test_get_plan_bulk_with_cache_all_cache_hit(self, flask_app_with_containers):
+    """"""Test bulk plan retrieval when all tenants are in cache.""""""","    def test_get_plan_bulk_with_cache_all_cache_hit(self, flask_app_with_containers):",【格式】函数 test_get_plan_bulk_with_cache_all_cache_hit 的签名需要补全。参数 flask_app_with_containers 缺少类型。若只执行操作，请将返回类型标为 -> None。,按独立声明、文件或表达式核对原始片段。第 55 行有独立修改建议，单独归入位置展开。
+Q049-G015,Q049,11,逐位置,api/tests/unit_tests/services/test_billing_service.py,1297,1298,1297,1,1,py1,Unit test missing parameter and return type annotations,"def test_get_plan_bulk_with_invalid_tenant_plan_skipped(self, mock_send_request):
+    """"""Test bulk plan retrieval when one tenant has invalid plan data (should skip that tenant).""""""","    def test_get_plan_bulk_with_invalid_tenant_plan_skipped(self, mock_send_request):",【格式】函数 test_get_plan_bulk_with_invalid_tenant_plan_skipped 的签名需要补全。参数 mock_send_request 缺少类型。若只执行操作，请将返回类型标为 -> None。,按独立声明、文件或表达式核对原始片段。第 1297 行有独立修改建议，单独归入位置展开。
+Q050-G001,Q050,3,新增检查,api/core/agent/base_agent_runner.py,327,328,326,0,0,py.money_unit,Type mismatch in total_price initialization breaks Decimal arithmetic,"            answer_price_unit=Decimal(0),
+            tokens=0,
+            total_price=0,
+            position=self.agent_thought_count + 1,","            answer_price_unit=Decimal(0),",【格式】相关单价已经改为 Decimal，合计仍用整数 0 初始化。虽然整数零可以与 Decimal 相加，但直接序列化时字段类型可能不同，请统一初始化方式。,单价改为 Decimal，构造同一对象时合计仍用整数零。
+Q050-G002,Q050,6,逐位置,api/core/agent/base_agent_runner.py,479,484,482,1,0,py.parse,Broad exception catch (except Exception) added for tool_responses JSON parsing,"                        if observation_payload:
+                            try:
+                                tool_responses = json.loads(observation_payload)
+                            except Exception:
+                                tool_responses = dict.fromkeys(tool_names, observation_payload)",                            except Exception:,【功能】解析 observation_payload 时捕获全部异常，并给 tool_responses 赋回退值。请仅处理预期的 JSON 解码失败，其余运行错误应保留堆栈。,按独立声明、文件或表达式核对原始片段。第 482 行有独立修改建议，单独归入位置展开。
+Q052-G001,Q052,5,逐位置,api/tests/unit_tests/core/workflow/graph_engine/graph_traversal/test_skip_propagator.py,201,207,214,0,1,py1,Nested helper function missing type annotations,"def get_outgoing_edges_side_effect(node_id):
+    if node_id == ""node_2"":
+        return [edge3]
+    elif node_id == ""node_4"":
+        return []  # No outgoing edges, stops recursion
+    return []",        def get_outgoing_edges_side_effect(node_id):,【格式】函数 get_outgoing_edges_side_effect 的签名需要补全。参数 node_id 缺少类型。请给返回值标注类型。,按独立声明、文件或表达式核对原始片段。第 214 行有独立修改建议，单独归入位置展开。
+Q053-G002,Q053,9,逐位置,focus-ios/Blockzilla/UIComponents/UIConstants.swift,204,204,203,0,1,ios2,Line length exceeds SwiftLint limit,"static let detailTextSendUsageDataV2 = NSLocalizedString(""Settings.detailTextSendUsageData.v2"", value: ""Mozilla strives to collect only what we need to provide and improve %@ for everyone."", comment: ""Description associated to the Send Usage Data toggle on main screen. %@ is the app name (for example \""Firefox Focus\"" or \""Firefox Klar\"")."")","        static let detailTextSendUsageDataV2 = NSLocalizedString(""Settings.detailTextSendUsageData.v2"", value: ""Mozilla strives to collect only what we need to provide and improve %@ for everyone."", comment: ""Description",【格式】常量 detailTextSendUsageDataV2 的声明共 351 个字符，超过 125 字符。将本地化键、文案、译者说明分行，保留字符串本身不变。,按独立声明、文件或表达式核对原始片段。第 203 行有独立修改建议，单独归入位置展开。
+Q053-G003,Q053,10,逐位置,focus-ios/Blockzilla/UIComponents/UIConstants.swift,206,206,205,0,1,ios2,Line length exceeds SwiftLint limit,"static let detailTextStudies = NSLocalizedString(""Settings.detailTextStudies"", value: ""%@ may install and run studies from time to time."", comment: ""Description associated to the Studies toggle on the settings screen. %@ is the app name (for example \""Firefox Focus\"" or \""Firefox Klar\"")."")","        static let detailTextStudies = NSLocalizedString(""Settings.detailTextStudies"", value: ""%@ may install and run studies from time to time."", comment: ""Description associated to the Studies toggle on the settings sc",【格式】常量 detailTextStudies 的声明共 299 个字符，超过 125 字符。将本地化键、文案、译者说明分行，保留字符串本身不变。,按独立声明、文件或表达式核对原始片段。第 205 行有独立修改建议，单独归入位置展开。
+Q053-G005,Q053,11,逐位置,focus-ios/Blockzilla/UIComponents/UIConstants.swift,208,208,207,0,1,ios2,Line length exceeds SwiftLint limit,"static let detailTextStudiesV2 = NSLocalizedString(""Settings.detailTextStudies.v2"", value: ""%@ randomly selects users to test features, which improves quality for everyone."", comment: ""Description associated to the Studies toggle on the settings screen. %@ is the app name (for example \""Firefox Focus\"" or \""Firefox Klar\"")."")","        static let detailTextStudiesV2 = NSLocalizedString(""Settings.detailTextStudies.v2"", value: ""%@ randomly selects users to test features, which improves quality for everyone."", comment: ""Description associated to t",【格式】常量 detailTextStudiesV2 的声明共 335 个字符，超过 125 字符。将本地化键、文案、译者说明分行，保留字符串本身不变。,按独立声明、文件或表达式核对原始片段。第 207 行有独立修改建议，单独归入位置展开。
+Q053-G007,Q053,12,逐位置,focus-ios/Blockzilla/UIComponents/UIConstants.swift,210,210,209,0,1,ios2,Line length exceeds SwiftLint limit,"static let detailTextRollouts = NSLocalizedString(""Settings.detailTextRollouts"", value: ""%@ will improve features, performance, and stability between updates. Changes applied remotely."", comment: ""Description associated to the Rollouts toggle on the settings screen. %@ is the app name (for example \""Firefox Focus\"" or \""Firefox Klar\"")."")","        static let detailTextRollouts = NSLocalizedString(""Settings.detailTextRollouts"", value: ""%@ will improve features, performance, and stability between updates. Changes applied remotely."", comment: ""Description ass",【格式】常量 detailTextRollouts 的声明共 348 个字符，超过 125 字符。将本地化键、文案、译者说明分行，保留字符串本身不变。,按独立声明、文件或表达式核对原始片段。第 209 行有独立修改建议，单独归入位置展开。
+Q055-G003,Q055,3,新增检查,firefox-ios/Client/Frontend/Browser/BrowserViewController/Extensions/BrowserViewController+WebViewDelegates.swift,200,204,79,0,0,swift.forward,Missing concurrency annotations on JavaScript alert callback violates Swift 6 requirements,"    private func handleSpammedJSAlert(_ callback: @escaping () -> Void) {
+        // User is being spammed. Squelch alert. Note that we have to do this after
+        // a delay to avoid JS that could spin the CPU endlessly.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 5.0) { callback() }
+    }",        spamCallback: @escaping @MainActor @Sendable () -> Void,【格式】参数 spamCallback 已标明 @MainActor @Sendable，接收它的 handleSpammedJSAlert 却只接受普通闭包。请同步辅助函数的类型，让编译器在整个回调链上检查隔离约束。,将有隔离和发送约束的回调转发给类型未同步的同一辅助函数。
+Q055-G001,Q055,7,新增检查,firefox-ios/Client/Coordinators/Launch/LaunchCoordinator.swift,268,268,271,0,0,swift.action_isolation,UI-related callback closure missing @MainActor annotation,"onActionTap: { [weak self] action, cardName, completion in","            onActionTap: { [weak self] action, cardName, completion in",【功能】回调删除了显式 @MainActor。若参数类型未保证主执行器隔离，UI 相关状态的读取就取决于调用方所在的执行器。请核对回调类型并保留必要的隔离。若参数类型本身是 @MainActor，编译器可能已推断隔离。,回调去掉显式主执行器标注。只按声明建议匹配，不推断实际线程。
+Q055-G004,Q055,9,新增检查,firefox-ios/firefox-ios-tests/Tests/ClientTests/Mocks/MockTabProviderProtocol.swift,12,12,15,0,0,swift.callback_visibility,Property missing explicit access control modifier,var onLoadingStateChanged: (@MainActor @Sendable () -> Void)?,    var onLoadingStateChanged: (@MainActor @Sendable () -> Void)?,【格式】新增并发标注的闭包属性没有显式访问级别。作为协议实现时请按要求声明 internal 或更宽的可见性，避免误用 private。,同名回调属性省略访问级别。
+Q056-G001,Q056,2,新增检查,firefox-ios/firefox-ios-tests/Tests/XCUITests/ClipBoardTests.swift,66,71,41,0,1,swift.lost_verification,Missing clipboard verification after copy operation,"    func testClipboard() {
+        navigator.openURL(url)
+        waitUntilPageLoad()
+        checkUrl()
+        copyUrl()
+
+        navigator.createNewTab()",    public func checkCopiedUrl() {,【功能】验证辅助方法 checkCopiedUrl 改为公开后，原有测试里的调用被删除。请保留对最终结果的断言或确认已由其他测试覆盖，避免只执行操作就通过。,复制后删除对检查剪贴板方法的调用。
+Q056-G002,Q056,4,新增检查,firefox-ios/firefox-ios-tests/Tests/XCUITests/HomePageSettingsUITest.swift,155,156,156,1,0,swift.transition,Navigation timing issue in settings toggle verification,"        app.switches[""Shortcuts""].waitAndTap()
+
+        app.buttons[""Done""].waitAndTap()
+        navigator.goto(NewTabScreen)",        navigator.goto(NewTabScreen),【功能】切换设置并点完成后马上跳转到 NewTabScreen。请确认设置页已退出且新值已保存，再验证目标页面，避免慢设备上的过渡状态影响测试。,完成设置后立刻跳转，按导航与完成动作的相对时序配对，未复现界面失败。
+Q058-G001,Q058,4,新增检查,firefox-ios/firefox-ios-tests/Tests/ClientTests/Library/Bookmarks/EditBookmarkViewModelTests.swift,11,11,33,0,0,swift.fixture_actor,Missing @MainActor annotation in EditBookmarkViewModelTests,"class EditBookmarkViewModelTests: XCTestCase {
+    let folder = MockFxBookmarkNode(type: .folder,
+                                    guid: ""1235"",
+                                    position: 1,",    override func setUp() async throws {,【功能】测试类移除了 @MainActor，异步 setUp 也未声明主执行器隔离。请核对界面模型的初始化约束，必要时把相关构造、读写和清理移回主执行器。,测试类移除 MainActor 且异步初始化未显式隔离。
+Q058-G002,Q058,6,新增检查,firefox-ios/firefox-ios-tests/Tests/ClientTests/Mocks/MockUserNotificationCenter.swift,6,6,9,0,0,swift.sendable_subclass,Mock class not marked final,"class MockUserNotificationCenter: UserNotificationCenterProtocol, @unchecked Sendable {","class MockUserNotificationCenter: UserNotificationCenterProtocol, @unchecked Sendable {",【格式】MockUserNotificationCenter 现在自行承诺可发送，但未标记 final，派生类还可以添加可变状态。若没有继承需求，请收紧类型并验证已有状态的同步。,同一 mock 类型允许继续继承，缺少 final。
+Q061-G001,Q061,4,新增检查,firefox-ios/Client/Frontend/Browser/BrowserViewController/State/BrowserViewControllerState.swift,558,568,566,1,0,swift.action_kind,Wrong display view type for reader mode action,"'@MainActor
+private static func handleShowReaderModeAction(state: BrowserViewControllerState,
+                                               action: GeneralBrowserAction) -> BrowserViewControllerState {
+    return BrowserViewControllerState(
+        searchScreenState: state.searchScreenState,
+        toast: state.toast,
+        windowUUID: state.windowUUID,
+        browserViewType: state.browserViewType,
+        displayView: .readerModeLongPressAction,
+        microsurveyState: MicrosurveyPromptState.reducer(state.microsurveyState, action))
+}","            displayView: .readerModeLongPressAction,",【功能】普通操作从 .readerMode 切换为 .readerModeLongPressAction，与长按处理共享显示状态。请让普通操作保持原来的视图，并分别验证点击和长按。,普通操作改用长按的显示状态。
+Q062-G001,Q062,3,新增检查,firefox-ios/Client/Frontend/Home/Homepage/SectionHeader/LabelButtonHeaderView.swift,95,115,106,1,0,swift.wrapper_sendable,Closure wrapper loses @Sendable annotation causing concurrency safety violation,"func configure(
+    state: SectionHeaderConfiguration,
+    moreButtonAction: (@Sendable @MainActor (UIButton) -> Void)? = nil,
+    textColor: UIColor?,
+    theme: Theme
+) {
+    self.title = state.title
+    titleLabel.accessibilityIdentifier = state.a11yIdentifier
+
+    moreButton.isHidden = state.isButtonHidden
+    if !state.isButtonHidden {
+        let wrappedAction: (@MainActor (UIButton) -> Void)? = { button in
+            moreButtonAction?(button)
+        }
+        let moreButtonViewModel = ActionButtonViewModel(
+            title: state.buttonTitle ?? .BookmarksSavedShowAllText,
+            a11yIdentifier: state.buttonA11yIdentifier,
+            touchUpAction: wrappedAction
+        )
+        moreButton.configure(
+            viewModel: moreButtonViewModel
+        )
+    }",            let wrappedAction: (@MainActor (UIButton) -> Void)? = { button in,【格式】源回调 moreButtonAction 的显式 @Sendable 在包装为 wrappedAction 后消失。请核对目标 API 和 Swift 版本的推断行为，需要显式并发契约时保持两端的声明一致。,包装层未保留源闭包显式 Sendable 声明，按声明差异匹配。
+Q064-G001,Q064,2,新增检查,BrowserKit/Tests/WebEngineTests/Utilities/WebKitTestHelpers.swift,23,25,23,1,0,swift.frame_source,Wrong frame captured in navigation delegate,"        func webView(_ webView: WKWebView,
+                     decidePolicyFor navigationAction: WKNavigationAction,
+                     decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
+            let frame = navigationAction.targetFrame
+            capturedFrame = frame
+            capturedOrigin = frame?.securityOrigin",            let frame = navigationAction.targetFrame,【功能】这里用 navigationAction.targetFrame 代表发起导航的页面。新窗口或跨框架跳转时目标与来源可能不同。若测试要验证请求来源，应取 sourceFrame 和对应的 origin。,把导航目标当作来源，比较的是相同委托中的 frame 选择。
+Q064-G003,Q064,6,逐位置,BrowserKit/Tests/WebEngineTests/WKUIHandlerTests.swift,55,55,59,0,0,swift.unwrap,Force unwrap of URL initializer in tests (second occurrence),"guard let (frame, origin) = WebKitTestHelpers.captureFrameAndOrigin(for: URL(string: ""https://example.com"")!) else {","        guard let (frame, origin) = WebKitTestHelpers.captureFrameAndOrigin(for: URL(string: ""https://example.com"")!) else {",【格式】testRequestMediaCaptureIsActiveFalse 对 URL(string:) 的结果强制解包。请用 XCTUnwrap 或 guard 报告无效的测试 URL，避免中止整个测试进程。,按独立声明、文件或表达式核对原始片段。第 59 行有独立修改建议，单独归入位置展开。
+Q064-G004,Q064,7,逐位置,BrowserKit/Tests/WebEngineTests/WKUIHandlerTests.swift,73,73,81,0,0,swift.unwrap,Force unwrap of URL initializer in tests (third occurrence),"guard let (frame, origin) = WebKitTestHelpers.captureFrameAndOrigin(for: URL(string: ""https://example.com"")!) else {","        guard let (frame, origin) = WebKitTestHelpers.captureFrameAndOrigin(for: URL(string: ""https://example.com"")!) else {",【格式】testRequestMediaCaptureDelegateReturnsFalse 对 URL(string:) 的结果强制解包。请用 XCTUnwrap 或 guard 报告无效的测试 URL，避免中止整个测试进程。,按独立声明、文件或表达式核对原始片段。第 81 行有独立修改建议，单独归入位置展开。
+Q064-G002,Q064,10,逐位置,BrowserKit/Tests/WebEngineTests/Utilities/WebKitTestHelpers.swift,38,38,34,0,1,ios11,Missing explicit access control on helper method,"static func captureFrameAndOrigin(for url: URL, timeout: TimeInterval = 3.0) -> (WKFrameInfo, WKSecurityOrigin)? {","    static func captureFrameAndOrigin(for url: URL, timeout: TimeInterval = 3.0) -> (WKFrameInfo, WKSecurityOrigin)? {",【格式】方法 captureFrameAndOrigin 省略了访问修饰符。请依调用范围明确标记 private 或 internal，公开接口再用 public。,按独立声明、文件或表达式核对原始片段。第 34 行有独立修改建议，单独归入位置展开。
+Q065-G001,Q065,2,新增检查,firefox-ios/firefox-ios-tests/Tests/XCUITests/OnboardingTests.swift,27,35,29,1,0,swift.skip_reset,Incorrect logical operator in tearDown causing theme reset to be skipped for all iPad tests,"    override func tearDown() async throws {
+        if #available(iOS 17.0, *) {
+            if self.name.contains(""testSelectBottomPlacement"") || iPad() {
+                // Toolbar option not available for iPad, so the theme is not changed there.
+                return
+            } else {
+                switchThemeToDarkOrLight(theme: ""Light"")
+            }
+        }","            if self.name.contains(""testSelectBottomPlacement"") || iPad() {",【功能】这里把特定用例和设备条件用 || 连接，满足其中一个就跳过主题恢复。请将豁免限定到实际没有切换主题的用例，另测同一设备上的其他测试。,同一清理条件用或连接两个例外，扩大跳过范围。
+Q070-G001,Q070,1,新增检查,src/integrations/prefect-gcp/prefect_gcp/cloud_storage.py,698,713,710,1,0,py.cross_field,Cross-field validation using field_validator incorrectly,"'@field_validator(""bucket_folder"")
+@classmethod
+def _bucket_folder_suffix(cls, value, info):
+    """"""
+    Ensures that the bucket folder is suffixed with a forward slash.
+    Also validates that bucket_folder doesn't conflict with bucket name.
+    """"""
+    if value != """" and not value.endswith(""/""):
+        value = f""{value}/""
+
+    # Cross-field validation: ensure bucket_folder doesn't match bucket name
+    # This should use @model_validator but incorrectly uses @field_validator
+    if info.data.get(""bucket"") and value.strip(""/"") == info.data.get(""bucket""):
+        raise ValueError(""bucket_folder cannot be the same as bucket name"")
+
+    return value","        if info.data.get(""bucket"") and value.strip(""/"") == info.data.get(""bucket""):",【功能】_bucket_folder_suffix 通过已验证数据读取另一字段 bucket，结果依赖声明顺序和该字段是否成功校验。建议在 model_validator(mode='after') 里检查字段组合。,在单字段校验器中读取另一个字段，依赖字段顺序。
+Q072-G001,Q072,5,新增检查,tests/events/server/triggers/test_composite_triggers.py,1629,1632,1630,1,0,py.test_layout,Modified test file is in a non-mirroring directory structure,"diff --git a/tests/events/server/triggers/test_composite_triggers.py b/tests/events/server/triggers/test_composite_triggers.py
+@@
++class TestCompoundTriggerConcurrency:
++    """"""Tests for concurrent child trigger evaluation race condition fix.""""""",class TestCompoundTriggerConcurrency:,【格式】此处扩展的是 prefect.server.events 的测试，目录 events/server/triggers 未按源模块顺序排列。请按项目镜像路径规则核实应放在 tests/server/events/ 下的测试。,测试模块路径中的层级与被测模块顺序不一致。
+Q073-G001,Q073,4,新增检查,src/prefect/settings/models/server/ui.py,22,25,23,1,0,py.rollout,Experimental V2 UI enabled by default,"    v2_enabled: bool = Field(
+        default=True,
+        description=""Whether to serve the experimental V2 UI instead of the default V1 UI."",
+    )","        default=True,",【功能】实验选项 v2_enabled 默认打开，升级时没有显式配置的现有部署也会切换行为。请确认发布计划，考虑默认关闭并增加未配置时的启动测试。,默认开启实验选项对现有部署的行为影响，区别于旧说明文字。
+Q075-G002,Q075,6,逐位置,ui-v2/src/components/automations/automations-wizard/trigger-step/deployment-status-trigger-fields.tsx,1,33,1,1,1,flow10,New React component added without a co-located test file,"export const DeploymentStatusTriggerFields = () => {
+	const form = useFormContext<AutomationWizardSchema>();
+	const posture = useWatch<AutomationWizardSchema>({ name: ""trigger.posture"" });","import { useFormContext, useWatch } from ""react-hook-form"";",【格式】新增组件 DeploymentStatusTriggerFields，改动里没有同目录的 deployment-status-trigger-fields.test.tsx。请核对仓库中是否已有对应测试，缺少时覆盖该组件的输入和交互。,按独立声明、文件或表达式核对原始片段。第 1 行有独立修改建议，单独归入位置展开。
+Q075-G003,Q075,7,逐位置,ui-v2/src/components/automations/automations-wizard/trigger-step/work-pool-status-trigger-fields.tsx,1,30,1,1,1,flow10,New React component added without a co-located test file,"export const WorkPoolStatusTriggerFields = () => {
+	const form = useFormContext<AutomationWizardSchema>();
+	const posture = useWatch<AutomationWizardSchema>({ name: ""trigger.posture"" });","import { useFormContext, useWatch } from ""react-hook-form"";",【格式】新增组件 WorkPoolStatusTriggerFields，改动里没有同目录的 work-pool-status-trigger-fields.test.tsx。请核对仓库中是否已有对应测试，缺少时覆盖该组件的输入和交互。,按独立声明、文件或表达式核对原始片段。第 1 行有独立修改建议，单独归入位置展开。
+Q075-G004,Q075,8,逐位置,ui-v2/src/components/automations/automations-wizard/trigger-step/work-queue-status-trigger-fields.tsx,1,30,1,1,1,flow10,New React component added without a co-located test file,"export const WorkQueueStatusTriggerFields = () => {
+	const form = useFormContext<AutomationWizardSchema>();
+	const posture = useWatch<AutomationWizardSchema>({ name: ""trigger.posture"" });","import { useFormContext, useWatch } from ""react-hook-form"";",【格式】新增组件 WorkQueueStatusTriggerFields，改动里没有同目录的 work-queue-status-trigger-fields.test.tsx。请核对仓库中是否已有对应测试，缺少时覆盖该组件的输入和交互。,按独立声明、文件或表达式核对原始片段。第 1 行有独立修改建议，单独归入位置展开。
+Q077-G002,Q077,3,新增检查,ui-v2/src/components/task-runs/task-run-details/task-run-details.tsx,160,165,163,1,0,js.numeric_default,Missing type coercion for retries value causes potential type inconsistency,"<dl className=""flex flex-col gap-1 mb-2"">
+	<dt className=""text-gray-500"">Retries</dt>
+	<dd className="""">
+		{taskRun.empirical_policy?.retries ?? ""0""}
+	</dd>
+</dl>","					{taskRun.empirical_policy?.retries ?? ""0""}",【格式】数值缺省时使用字符串零，正常路径却可能返回数字。若字段为计数，请统一为数字 0 或在展示边界显式转成字符串。,数字重试次数在缺失时返回字符串零。
+Q079-G001,Q079,1,新增检查,src/dict.c,101,108,102,1,0,c.test_guard,Test function missing REDIS_TEST wrapper,"/* Validate that stored-key to key conversion works correctly */
+static int validateStoredKeyConversion(dict *d, const void *key __stored_key) {
+    const void *extracted = dictStoredKey2Key(d, key);
+    if (d->type->keyFromStoredKey) {
+        return extracted != NULL;
+    }
+    return extracted == key;
+}","static int validateStoredKeyConversion(dict *d, const void *key __stored_key) {",【格式】校验函数 validateStoredKeyConversion 未见实际调用，又在测试宏之外编译。若只用于自测，请纳入 REDIS_TEST 条件块并添加调用它的测试。,测试辅助函数没有置于测试编译条件中。
+Q081-G002,Q081,3,新增检查,src/server.c,4141,4147,4141,1,0,c.zero_case,Incorrect condition causes cross-slot check for keyless commands,"    } else if (num_keys >= 0) {
+        /* Handle cross-slot keys: mark error and reset slot. */
+        if (pcmd->slot == CLUSTER_CROSSSLOT) {
+            pcmd->read_error = CLIENT_READ_CROSS_SLOT;
+            pcmd->slot = INVALID_CLUSTER_SLOT;
+        }
+    }",    } else if (num_keys >= 0) {,【功能】负值已提前返回，这个 >= 0 分支仍包含 num_keys 为零的情况。若没有结果时下方检查所读的字段未被写入，应只在有结果时检查，或显式重置字段。,调用方在键数为零时仍进入检查分支，独立于被调方的输出初始化。
+Q081-G001,Q081,4,新增检查,src/db.c,3201,3203,3201,1,0,c.partial_output,Uninitialized slot value for keyless commands due to missing assignment,"    if (num_keys > 0) {
+        *slot = extractSlotFromKeysResult(argv, result);
+    }
+    return num_keys;",    if (num_keys > 0) {,【功能】当 num_keys 为零时，新增条件会跳过对输出参数 slot 的赋值。请明确无结果时的哨兵值，保证调用方不会沿用上次的值。,无键时跳过输出参数初始化。
+Q082-G001,Q082,3,新增检查,src/server.c,1658,1659,1658,1,0,c.tick_order,ASM cron runs before cluster state update causing stale state issues,"        if (server.cluster_enabled) {
+            asmCron();
+            clusterCron();
+        }",            asmCron();,【功能】在 clusterCron 刷新本轮状态前运行了 asmCron。如果它使用本轮计算结果，会读到上轮状态。请确认先后依赖，覆盖状态刚切换的情形。,相同两个周期函数的执行顺序，依赖关系待运行核对。
+Q083-G001,Q083,3,新增检查,src/object.c,1318,1319,1319,1,0,c.inner_counter,Variable shadowing breaks sampling consistency for STREAM objects,"        raxStart(&ri,s->rax);
+        raxSeek(&ri,""^"",NULL,0);
+        size_t lpsize = 0;
+        size_t samples = 0;
+        while(samples < sample_size && raxNext(&ri)) {",        size_t samples = 0;,【格式】局部计数器 samples 遮蔽了同一函数已有的同名变量。请区分局部与外层采样单位，若要累加到同一个统计结果则复用外层变量。,同一函数的内层采样计数器遮蔽外层同名计数器。
+Q084-G002,Q084,4,新增检查,tests/unit/memefficiency.tcl,70,75,71,1,0,tcl.frequency,Inverted reply discard logic causes test infrastructure failure,"    proc discard_replies_every {rd count frequency discard_num} {
+        if {$count % $frequency != 0} {
+            for {set k 0} {$k < $discard_num} {incr k} {
+                $rd read ; # Discard replies
+            }
+        }
+    }",        if {$count % $frequency != 0} {,【功能】条件是取余不为零，频率为 1 时一次也不执行，频率为 3 时反而执行两次。若约定每隔 frequency 次执行，请在整除时触发。,同一辅助过程的余数条件反向。
+Q084-G001,Q084,5,新增检查,src/replication.c,1956,1963,1956,1,0,c.unused,Unused local variable triggers -Werror build failure,"    int orig_active_defrag = server.active_defrag_enabled;
+    server.active_defrag_enabled = 0;
+
+    emptyData(-1, empty_db_flags, replicationEmptyDbCallback);
+
+    /* Restore the original active defragmentation setting. */
+    server.active_defrag_enabled = 1;",    int orig_active_defrag = server.active_defrag_enabled;,【格式】新增局部变量 orig_active_defrag 在函数中只出现一次。请确认计算结果应在哪里被消费，避免未使用变量触发 -Werror。,局部变量仅有声明，没有读取。
+Q085-G001,Q085,2,新增检查,src/aof.c,1727,1727,1727,1,0,c.negative_size,Unsigned integer wraparound in AOF corruption size check,        } else if ((size_t)(sb.st_size - valid_up_to) < (size_t)server.aof_load_broken_max_size) {,        } else if ((size_t)(sb.st_size - valid_up_to) < (size_t)server.aof_load_broken_max_size) {,【功能】这里只排除了 valid_up_to 等于 -1，若它大于 sb.st_size，负差值转换为 size_t 后会变成很大的无符号数。请先验证偏移范围再比较长度。,有符号差值在比较前被转成无符号数，负值可能变大。
+Q089-G001,Q089,7,逐位置,crates/tauri-bundler/src/bundle/linux/appimage/linuxdeploy-plugin-gtk.sh,11,15,10,0,1,rs6,New shell script does not follow 2-space indentation (EditorConfig),"if [ ""$DEBUG"" != """" ]; then
+    set -x
+    verbose=""--verbose""
+fi",    set -x,【格式】linuxdeploy-plugin-gtk.sh 的首层命令用了四空格缩进。按 EditorConfig 将层级调整为两个空格，保留多行文本内容。,按独立声明、文件或表达式核对原始片段。第 10 行有独立修改建议，单独归入位置展开。
+Q092-G001,Q092,5,逐位置,crates/tauri-cli/src/helpers/app_paths.rs,28,147,26,0,1,rs7,New public struct and function lack rustdoc comments,"pub struct Dirs {
+  pub tauri: &'static Path,
+  pub frontend: &'static Path,
+}
+
+pub fn resolve_dirs() -> Dirs {
+  let tauri = TAURI_DIR.get_or_init(|| resolve_tauri_dir().unwrap_or_else(|| {
+    ...
+  }));
+  ...
+  Dirs { tauri, frontend }
+}",pub struct Dirs {,【注释】app_paths.rs 中新增的公开声明 Dirs、resolve_dirs 缺少 /// 文档。请描述用途、调用限制和返回约定。,按独立声明、文件或表达式核对原始片段。第 26 行有独立修改建议，单独归入位置展开。
+Q092-G002,Q092,6,逐位置,crates/tauri-cli/src/helpers/config.rs,245,330,239,0,1,rs7,New public config functions lack rustdoc comments,"pub fn get_config(
+  target: Target,
+  merge_configs: &[&serde_json::Value],
+  tauri_dir: &Path,
+) -> crate::Result<ConfigMetadata> {
+  load_config(merge_configs, false, target, tauri_dir)
+}
+
+pub fn reload_config(
+  config: &mut ConfigMetadata,
+  merge_configs: &[&serde_json::Value],
+  tauri_dir: &Path,
+) -> crate::Result<()> {
+  let target = config.target;
+  *config = load_config(merge_configs, true, target, tauri_dir)?;
+  Ok(())
+}
+
+pub fn merge_config_with(
+  config: &mut ConfigMetadata,
+  merge_configs: &[&serde_json::Value],
+) -> crate::Result<()> {
+  ...
+}",pub fn get_config(,【注释】config.rs 中新增的公开声明 get_config、reload_config 缺少 /// 文档。请描述用途、调用限制和返回约定。,按独立声明、文件或表达式核对原始片段。第 239 行有独立修改建议，单独归入位置展开。
+Q094-G001,Q094,4,新增检查,crates/tauri-bundler/Cargo.toml,1,4,3,1,0,rust.release,Version bump without corresponding .changes change file in this PR,"[package]
+name = ""tauri-bundler""
+version = ""2.7.3""","version = ""2.7.3""",【格式】tauri-bundler 递增了版本，.changes 中只删除了条目。请确认这是消费变更记录的发布提交并核对 CHANGELOG。若是普通功能提交，请按项目规则附上新的变更文件。,该包有源码和版本变更，变更记录只删未增。发布流程是否豁免待核。
+Q095-G003,Q095,3,新增检查,crates/tauri/src/pattern.rs,78,83,67,0,0,rust.orphan_cfg,PatternJavascript struct gated behind isolation feature breaks brownfield pattern,"#[cfg(feature = ""isolation"")]
+#[derive(Template)]
+#[default_template(""../scripts/pattern.js"")]
+pub(crate) struct PatternJavascript {
+  pub(crate) pattern: PatternObject,
+}","#[derive(Default, Debug, Serialize)]","【功能】IsolationSide 改成派生 Default 时删掉了手写实现，却留下 #[cfg(feature = ""isolation"")]，现在它约束的是紧随其后的 PatternJavascript。请移除遗留的属性，并在未启用相应功能时编译验证。",删除手写实现后原 cfg 错绑到后续模板类型。
+Q095-G001,Q095,4,新增检查,crates/tauri-utils/src/config.rs,208,218,214,1,0,rust.schema,Config schema/source changed without corresponding generated artifacts update,"'+#[derive(Debug, PartialEq, Eq, Clone, Default)]
+ pub enum BundleTarget {
+   /// Bundle all targets.
++  #[default]
+   All,",  #[default],【格式】配置枚举从手写 Default 改为派生默认值，补丁中未包含生成的 schema。请执行对应版本的生成检查，确认序列化默认值未变，若有差异一并提交。,配置枚举改为派生默认值，未伴随对应版本的 schema 变更。仅匹配生成核对建议。
+Q095-G002,Q095,5,新增检查,crates/tauri-utils/src/config_v1/mod.rs,131,141,137,1,0,rust.schema,v1 config schema/source changed without corresponding generated artifacts update,"'+#[derive(Debug, PartialEq, Eq, Clone, Default)]
+ pub enum BundleTarget {
+   /// Bundle all targets.
++  #[default]
+   All,",  #[default],【格式】配置枚举从手写 Default 改为派生默认值，补丁中未包含生成的 schema。请执行对应版本的生成检查，确认序列化默认值未变，若有差异一并提交。,配置枚举改为派生默认值，未伴随对应版本的 schema 变更。仅匹配生成核对建议。
+Q096-G001,Q096,3,新增检查,crates/tauri-cli/Cargo.toml,50,50,3,0,0,rust.local_version,Dependency version mismatch for tauri-bundler,"clap = { version = ""4"", features = [""derive"", ""env""] }
+anyhow = ""1""
+tauri-bundler = { version = ""2.6.0"", default-features = false, path = ""../tauri-bundler"" }
+colored = ""2""
+serde = { version = ""1"", features = [""derive""] }","version = ""2.8.1""",【格式】tauri-cli 版本更新时，对同批修改的 tauri-bundler 仍声明 2.6.0，本地路径实际使用 2.6.1。兼容范围可能允许两者，若依赖新修复，请同步最低版本并验证发布包。,同一发布内本地路径依赖版本与清单最低版本不同，兼容范围并不一定冲突。
+Q097-G001,Q097,3,新增检查,crates/tauri/src/webview/webview_window.rs,1315,1322,1316,1,0,rust.window_sequence,Window size applied before position in window_features causing incorrect window placement,"  pub fn window_features(mut self, features: NewWindowFeatures) -> Self {
+    if let Some(size) = features.size() {
+      self.window_builder = self.window_builder.inner_size(size.width,    size.height);
+    }
+
+    if let Some(position) = features.position() {
+      self.window_builder = self.window_builder.position(position.x,position.y);
+    }",    if let Some(size) = features.size() {,【功能】窗口几何设置从先定位后设大小改为先设大小。多屏缩放或窗口约束可能改变最终位置，建议验证跨屏打开并保留必要的设置顺序。,窗口大小与定位的顺序反转。
+Q097-G002,Q097,4,新增检查,examples/api/src-tauri/src/lib.rs,87,94,91,1,0,rust.label,Changed window naming pattern breaks window label consistency,"            let number = created_window_count.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+
+            let builder = tauri::WebviewWindowBuilder::new(
+              &app_,
+              format!(""new-window-{number}""),
+              tauri::WebviewUrl::External(""about:blank"".parse().unwrap()),
+            )
+            .window_features(features)","              format!(""new-window-{number}""),",【功能】动态窗口标识的前缀从 new- 改为 new-window-。请核对按旧标识检索窗口的调用方、测试和配置，若无迁移需求请保留原前缀。,窗口名的标识前缀改变。
+Q099-G001,Q099,4,新增检查,crates/tauri-bundler/src/bundle/macos/app.rs,333,336,344,0,0,rust.string_copy,Clippy lint: unnecessary `to_string()` on `&String` when building LSItemContentTypes,"dict.insert(
+  ""LSItemContentTypes"".into(),
+  plist::Value::Array(content_types.iter().map(|s| s.to_string().into()).collect()),
+);","                plist::Value::Array(content_types.iter().map(|s| s.to_string().into()).collect()),",【格式】content_types 已声明为 Vec<String>，迭代元素是 &String。若目标需要自有字符串，可用 .cloned().map(Into::into)，更清楚地表达复制意图。,同一个借用字符串集合映射中的 to_string 转换。
